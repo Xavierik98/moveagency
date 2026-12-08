@@ -705,25 +705,105 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   .form-box{padding:20px 16px}
 }
 @media(max-width:360px){.hero-title{font-size:25px}.pass-wrap{zoom:.44}}
+/* ============ Fonds vivants ============ */
+/* Halos teal et or qui dérivent lentement derrière le contenu des sections claires */
+.sec,.sec-soft{position:relative;isolation:isolate;overflow:hidden}
+.sec::before,.sec-soft::before{content:'';position:absolute;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 22% 30%,rgba(30,157,139,.18),transparent),radial-gradient(closest-side at 78% 68%,rgba(212,175,55,.16),transparent),radial-gradient(closest-side at 60% 12%,rgba(91,214,194,.12),transparent);background-size:60% 60%,55% 55%,45% 45%;background-repeat:no-repeat;background-position:10% 20%,90% 80%,60% 0%;animation:halo 18s ease-in-out infinite alternate}
+.sec-soft::before{animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes halo{0%{transform:translate3d(-4%,-3%,0) rotate(0deg) scale(1)}50%{transform:translate3d(5%,4%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-2%,6%,0) rotate(-6deg) scale(1.02)}}
+[data-theme="dark"] .sec::before,[data-theme="dark"] .sec-soft::before{opacity:.7}
+/* Particules qui tombent sur toute la page (dessinées par JS) */
+#fall{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none}
+/* ============ Fêtes 2026-2027 ============ */
+.pr-fx,.pr-an{display:none}
+html.fetes:not(.nouvel-an) .pr-fx{display:inline-flex}
+html.nouvel-an .pr-an{display:inline-flex}
+.xmas{display:none;position:relative;overflow:hidden;color:#fff;padding:72px 0;background:radial-gradient(90% 70% at 85% 0%,#3a2a0a 0%,rgba(58,42,10,0) 60%),radial-gradient(70% 60% at 0% 100%,#2a0d14 0%,rgba(42,13,20,0) 60%),#0a0b11}
+html.fetes:not(.nouvel-an) .xmas{display:block}
+.xmas-in{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:0 44px;display:grid;grid-template-columns:1fr 260px;grid-template-areas:"txt media" "body media" "cta media";column-gap:56px;align-items:center}
+.xmas-txt{grid-area:txt}.xmas-body{grid-area:body}.xmas-cta{grid-area:cta}.xmas-media{grid-area:media;display:flex;justify-content:center}
+.xmas .eye{color:#E8C766}.xmas .eye::before{background:#E8C766}
+.xmas h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,50px);font-weight:300;line-height:1.08;letter-spacing:-.5px}
+.xmas h2 em{font-style:italic;color:#E8C766}
+.xmas-txt p{font-size:15px;font-weight:300;line-height:1.7;color:rgba(255,255,255,.72);max-width:470px;margin:14px 0 22px}
+.cd{display:flex;gap:8px;margin-bottom:20px}
+.cd div{min-width:64px;padding:11px 6px 9px;text-align:center;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(232,199,102,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cd b{display:block;font:400 26px/1 'Playfair Display',serif;font-variant-numeric:tabular-nums}
+.cd small{display:block;margin-top:5px;font-size:8.5px;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.xmas-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;margin-bottom:24px}
+.xmas-list li{display:flex;gap:9px;align-items:baseline;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.88)}
+.xmas-list li::before{content:'\2726';color:#E8C766;font-size:11px;flex-shrink:0}
+.xmas-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.xmas-note{font-size:12px;color:#E8C766}
+.xmas-tree{position:absolute;z-index:1;pointer-events:none;bottom:2%;height:94%;width:auto;left:max(-60px,calc(50% - 530px - 380px));opacity:.45}
+@media(min-width:1600px){.xmas-tree{opacity:1}}
+@media(min-width:881px) and (max-width:1599px){.xmas-tree{height:340px;left:max(6px,calc(50% - 760px));opacity:.9}}
+@media(min-width:881px) and (max-width:1299px){.xmas-tree{opacity:.35}}
+.tt-sil{fill:rgba(232,199,102,.05);stroke:rgba(232,199,102,.18);stroke-width:1}
+.tt-g{fill:none;stroke:rgba(232,199,102,.38);stroke-width:1.2}
+.tt-tr{fill:rgba(232,199,102,.22)}
+.tl{animation:tlBlink 2.6s ease-in-out infinite}
+.tl.a{fill:#FFE8A3}.tl.b{fill:#E8C766}.tl.c{fill:#FFF8E6}
+.tt-star{fill:#F4D77A;filter:drop-shadow(0 0 8px rgba(255,220,130,.9));transform-box:fill-box;transform-origin:center;animation:ttStar 3.2s ease-in-out infinite}
+.tt-halo{fill:url(#ttHalo);transform-box:fill-box;transform-origin:center;animation:ttHalo 3.2s ease-in-out infinite}
+@keyframes tlBlink{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes ttStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+@keyframes ttHalo{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@media(max-width:880px){.xmas-tree{left:50%;right:auto;top:auto;bottom:14px;height:200px;opacity:1}}
+@media(max-width:640px){.xmas-tree{left:36%;right:auto;bottom:auto;top:18px;height:430px;transform:translateX(-50%);opacity:.5}}
+.xmas-off{position:absolute;left:-30px;top:46px;z-index:5;width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a1406;background:radial-gradient(circle at 35% 30%,#FFF3C4 0%,#E8C766 55%,#C9A227 100%);box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.45),inset 0 0 0 5px rgba(201,162,39,.5);transform:rotate(-12deg);animation:offPop 3s ease-in-out infinite}
+.xmas-off b{font:700 21px/1 'Playfair Display',serif;letter-spacing:-.5px}
+.xmas-off small{font-size:8.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-top:3px}
+@keyframes offPop{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(-8deg) scale(1.07)}}
+html.offre-finie .xmas-off{display:none}
+@media(max-width:640px){.xmas-off{width:54px;height:54px;left:-16px;top:28px}.xmas-off b{font-size:15px}.xmas-off small{font-size:6.5px;letter-spacing:.8px}}
+.xmas-phone{width:230px;margin:0!important;animation:bob 6s ease-in-out infinite}
+.xmas-slides{position:absolute;inset:0}
+.xmas-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:xFade 12s infinite}
+.xmas-slides img:nth-child(2){animation-delay:4s}.xmas-slides img:nth-child(3){animation-delay:8s}
+@keyframes xFade{0%{opacity:0;transform:scale(1.08)}8%{opacity:1}33%{opacity:1}41%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.xmas-tag{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;white-space:nowrap;font-size:10.5px;font-weight:600;color:#1a1406;background:linear-gradient(90deg,#F4E4BC,#E8C766);padding:7px 13px;border-radius:var(--r-pill);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+@media(prefers-reduced-motion:reduce){.xmas-slides img:first-child{opacity:1}}
+@media(max-width:880px){.xmas-in{padding:0 20px;column-gap:24px;grid-template-columns:1fr 200px}.xmas-phone{width:190px}.xmas-list{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .xmas{padding:42px 0}
+  .xmas-in{grid-template-columns:1fr 128px;grid-template-areas:"txt txt" "body media" "cta cta";column-gap:14px;align-items:start}
+  .xmas h2{font-size:27px}
+  .xmas-txt p{font-size:13px;margin:10px 0 16px}
+  .cd{gap:5px;margin-bottom:14px}.cd div{min-width:0;flex:1;padding:8px 2px 6px;border-radius:11px}.cd b{font-size:18px}.cd small{font-size:7px;letter-spacing:.8px}
+  .xmas-list{gap:7px;margin-bottom:0}.xmas-list li{font-size:12px}
+  .xmas-phone{width:128px;border-radius:30px;padding:3px}.xmas-phone .phone-screen{border-radius:25px}.xmas-phone .phone-island{top:6px;height:12px}
+  .xmas-phone::before,.xmas-phone::after{display:none}
+  .xmas-tag{font-size:8.5px;padding:5px 9px;bottom:16px}
+  .xmas-cta{margin-top:18px;justify-content:center}.xmas-cta .btn-wa{width:100%;justify-content:center}.xmas-note{width:100%;text-align:center;font-size:11px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.stag>*{opacity:1;transform:none}.hero-track{transform:translateX(-50%)}.menu-links a,.menu-wa,.menu-foot{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<script>
+/* Fêtes 2026-2027 : html.fetes du 8 déc. au 31 déc., html.fetes.nouvel-an du 1er au 6 janv. Rien après le 7 janv.
+   Aperçu : ?fetes=1 (réveillon) ou ?fetes=an (nouvel an). */
+(function(){var h=document.documentElement,d=new Date(),q=location.search,f=0,n=0;
+if(/[?&]fetes=an/.test(q)){n=1}else if(/[?&]fetes=1/.test(q)){f=1}
+else if(d>=new Date(2026,11,8)&&d<new Date(2027,0,1)){f=1}else if(d>=new Date(2027,0,1)&&d<new Date(2027,0,7)){n=1}
+if(f||n)h.classList.add('fetes');if(n)h.classList.add('nouvel-an');})();
+</script>
 
 <div class="partner-ribbon">
   <a href="https://www.instagram.com/missgrandcongo/" target="_blank" rel="noopener" aria-label="Move Agency, partenaire officiel de Miss Grand Congo — voir sur Instagram">
     <div class="pr-track">
       <div class="pr-group">
-        <span class="pr-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span>
-        <span class="pr-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span>
-        <span class="pr-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span>
-        <span class="pr-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span>
+        <span class="pr-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span><span class="pr-item pr-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Réveillon à deux à Casablanca · −10 % jusqu'au 20 décembre</span><span class="pr-item pr-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Bonne année 2027 · toute l'équipe Move Agency</span>
+        <span class="pr-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span><span class="pr-item pr-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Réveillon à deux à Casablanca · −10 % jusqu'au 20 décembre</span><span class="pr-item pr-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Bonne année 2027 · toute l'équipe Move Agency</span>
+        <span class="pr-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span><span class="pr-item pr-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Réveillon à deux à Casablanca · −10 % jusqu'au 20 décembre</span><span class="pr-item pr-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Bonne année 2027 · toute l'équipe Move Agency</span>
+        <span class="pr-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span><span class="pr-item pr-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Réveillon à deux à Casablanca · −10 % jusqu'au 20 décembre</span><span class="pr-item pr-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Bonne année 2027 · toute l'équipe Move Agency</span>
       </div>
       <div class="pr-group" aria-hidden="true">
-        <span class="pr-item"><svg viewBox="0 0 24 24"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span>
-        <span class="pr-item"><svg viewBox="0 0 24 24"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span>
-        <span class="pr-item"><svg viewBox="0 0 24 24"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span>
-        <span class="pr-item"><svg viewBox="0 0 24 24"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span>
+        <span class="pr-item"><svg viewBox="0 0 24 24"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span><span class="pr-item pr-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Réveillon à deux à Casablanca · −10 % jusqu'au 20 décembre</span><span class="pr-item pr-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Bonne année 2027 · toute l'équipe Move Agency</span>
+        <span class="pr-item"><svg viewBox="0 0 24 24"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span><span class="pr-item pr-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Réveillon à deux à Casablanca · −10 % jusqu'au 20 décembre</span><span class="pr-item pr-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Bonne année 2027 · toute l'équipe Move Agency</span>
+        <span class="pr-item"><svg viewBox="0 0 24 24"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span><span class="pr-item pr-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Réveillon à deux à Casablanca · −10 % jusqu'au 20 décembre</span><span class="pr-item pr-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Bonne année 2027 · toute l'équipe Move Agency</span>
+        <span class="pr-item"><svg viewBox="0 0 24 24"><path d="M4 18L2 7 7 11 12 4 17 11 22 7 20 18Z"/></svg>Partenaire Officiel · Miss Grand Congo</span><span class="pr-item pr-fx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Réveillon à deux à Casablanca · −10 % jusqu'au 20 décembre</span><span class="pr-item pr-an"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Bonne année 2027 · toute l'équipe Move Agency</span>
       </div>
     </div>
   </a>
@@ -748,6 +828,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 </div>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="fall" aria-hidden="true"></canvas>
 
 <div class="menu" id="menu" aria-hidden="true">
   <p class="menu-k">Menu</p>
@@ -818,6 +899,40 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
           <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>AEVM</b><small>Si besoin, on s'en charge</small></span><em>OK</em></li>
         </ul>
         <div class="pass-code"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="xmas" id="reveillon" aria-labelledby="xmas-t">
+  <svg class="xmas-tree" viewBox="0 0 400 640" aria-hidden="true" focusable="false"><defs><radialGradient id="ttHalo"><stop offset="0" stop-color="#FFE8A3" stop-opacity=".75"/><stop offset="1" stop-color="#E8C766" stop-opacity="0"/></radialGradient></defs><path class="tt-sil" d="M200 78 L370 575 L30 575 Z"/><path class="tt-g" d="M186.3 118.0 Q208.1 159.7 229.9 165.5"/><path class="tt-g" d="M232.8 173.9 Q191.9 217.6 151.0 221.4"/><path class="tt-g" d="M148.1 229.8 Q208.1 275.5 268.2 277.2"/><path class="tt-g" d="M271.0 285.6 Q191.9 333.4 112.7 333.1"/><path class="tt-g" d="M109.9 341.5 Q208.1 391.2 306.4 389.0"/><path class="tt-g" d="M309.2 397.4 Q191.9 449.1 74.5 444.9"/><path class="tt-g" d="M71.6 453.2 Q208.1 507.0 344.6 500.7"/><path class="tt-g" d="M347.5 509.1 Q191.9 564.9 36.3 556.6"/><circle class="tl a" cx="186.3" cy="118.0" r="3" style="animation-delay:-1.18s;animation-duration:1.89s"/><circle class="tl b" cx="197.2" cy="136.6" r="2.2" style="animation-delay:-1.75s;animation-duration:3.44s"/><circle class="tl a" cx="208.1" cy="150.7" r="2.6" style="animation-delay:-0.26s;animation-duration:2.55s"/><circle class="tl a" cx="219.0" cy="160.4" r="2.6" style="animation-delay:-1.65s;animation-duration:1.91s"/><circle class="tl a" cx="229.9" cy="165.5" r="2.2" style="animation-delay:-1.89s;animation-duration:2.85s"/><circle class="tl c" cx="232.8" cy="173.9" r="2.2" style="animation-delay:-0.15s;animation-duration:2.20s"/><circle class="tl b" cx="212.3" cy="193.2" r="2.6" style="animation-delay:-1.26s;animation-duration:2.77s"/><circle class="tl a" cx="191.9" cy="207.6" r="3" style="animation-delay:-0.31s;animation-duration:2.83s"/><circle class="tl b" cx="171.4" cy="217.0" r="2.6" style="animation-delay:-0.29s;animation-duration:3.08s"/><circle class="tl a" cx="151.0" cy="221.4" r="2.2" style="animation-delay:-1.49s;animation-duration:2.76s"/><circle class="tl c" cx="148.1" cy="229.8" r="3" style="animation-delay:-1.76s;animation-duration:2.62s"/><circle class="tl a" cx="172.1" cy="246.3" r="3" style="animation-delay:-2.38s;animation-duration:3.06s"/><circle class="tl a" cx="196.1" cy="259.3" r="2.6" style="animation-delay:-1.72s;animation-duration:2.75s"/><circle class="tl c" cx="220.1" cy="268.8" r="3" style="animation-delay:-0.86s;animation-duration:3.56s"/><circle class="tl c" cx="244.1" cy="274.8" r="2.2" style="animation-delay:-0.49s;animation-duration:2.42s"/><circle class="tl c" cx="268.2" cy="277.2" r="3.4" style="animation-delay:-0.12s;animation-duration:3.00s"/><circle class="tl b" cx="271.0" cy="285.6" r="3" style="animation-delay:-2.09s;animation-duration:2.87s"/><circle class="tl a" cx="244.6" cy="300.2" r="3.4" style="animation-delay:-2.52s;animation-duration:3.50s"/><circle class="tl a" cx="218.3" cy="312.1" r="3.4" style="animation-delay:-0.18s;animation-duration:3.06s"/><circle class="tl b" cx="191.9" cy="321.4" r="3.4" style="animation-delay:-2.15s;animation-duration:3.40s"/><circle class="tl a" cx="165.5" cy="328.0" r="3" style="animation-delay:-2.82s;animation-duration:2.44s"/><circle class="tl c" cx="139.1" cy="331.9" r="2.2" style="animation-delay:-0.18s;animation-duration:3.18s"/><circle class="tl a" cx="112.7" cy="333.1" r="2.6" style="animation-delay:-1.19s;animation-duration:3.45s"/><circle class="tl a" cx="109.9" cy="341.5" r="3.4" style="animation-delay:-0.50s;animation-duration:2.52s"/><circle class="tl a" cx="134.4" cy="353.1" r="3" style="animation-delay:-2.46s;animation-duration:3.36s"/><circle class="tl c" cx="159.0" cy="363.1" r="3" style="animation-delay:-2.96s;animation-duration:3.03s"/><circle class="tl a" cx="183.6" cy="371.5" r="3.4" style="animation-delay:-0.45s;animation-duration:2.12s"/><circle class="tl a" cx="208.1" cy="378.2" r="2.6" style="animation-delay:-0.04s;animation-duration:3.30s"/><circle class="tl b" cx="232.7" cy="383.4" r="2.6" style="animation-delay:-0.85s;animation-duration:2.06s"/><circle class="tl b" cx="257.2" cy="386.9" r="3" style="animation-delay:-2.86s;animation-duration:3.04s"/><circle class="tl c" cx="281.8" cy="388.7" r="2.2" style="animation-delay:-2.70s;animation-duration:3.20s"/><circle class="tl c" cx="306.4" cy="389.0" r="3.4" style="animation-delay:-1.20s;animation-duration:1.99s"/><circle class="tl a" cx="309.2" cy="397.4" r="3.4" style="animation-delay:-0.57s;animation-duration:3.57s"/><circle class="tl a" cx="283.2" cy="408.2" r="3.4" style="animation-delay:-0.33s;animation-duration:2.88s"/><circle class="tl a" cx="257.1" cy="417.6" r="2.2" style="animation-delay:-1.70s;animation-duration:2.77s"/><circle class="tl a" cx="231.0" cy="425.7" r="3" style="animation-delay:-0.21s;animation-duration:2.17s"/><circle class="tl a" cx="204.9" cy="432.3" r="3.4" style="animation-delay:-1.90s;animation-duration:3.52s"/><circle class="tl c" cx="178.8" cy="437.6" r="3" style="animation-delay:-0.37s;animation-duration:3.33s"/><circle class="tl c" cx="152.8" cy="441.5" r="3.4" style="animation-delay:-1.45s;animation-duration:1.95s"/><circle class="tl b" cx="126.7" cy="444.0" r="2.2" style="animation-delay:-2.22s;animation-duration:2.66s"/><circle class="tl a" cx="100.6" cy="445.1" r="2.6" style="animation-delay:-0.62s;animation-duration:3.51s"/><circle class="tl a" cx="74.5" cy="444.9" r="3" style="animation-delay:-2.07s;animation-duration:3.45s"/><circle class="tl a" cx="71.6" cy="453.2" r="3" style="animation-delay:-2.09s;animation-duration:2.27s"/><circle class="tl a" cx="96.5" cy="462.5" r="3" style="animation-delay:-1.07s;animation-duration:2.20s"/><circle class="tl a" cx="121.3" cy="470.8" r="3" style="animation-delay:-1.84s;animation-duration:3.22s"/><circle class="tl a" cx="146.1" cy="478.1" r="2.6" style="animation-delay:-2.45s;animation-duration:3.13s"/><circle class="tl a" cx="170.9" cy="484.4" r="2.6" style="animation-delay:-1.55s;animation-duration:2.44s"/><circle class="tl a" cx="195.7" cy="489.7" r="2.2" style="animation-delay:-2.37s;animation-duration:2.65s"/><circle class="tl b" cx="220.5" cy="494.0" r="2.6" style="animation-delay:-1.34s;animation-duration:3.49s"/><circle class="tl b" cx="245.3" cy="497.4" r="3" style="animation-delay:-0.24s;animation-duration:1.98s"/><circle class="tl a" cx="270.2" cy="499.7" r="3.4" style="animation-delay:-1.01s;animation-duration:2.67s"/><circle class="tl c" cx="295.0" cy="501.0" r="2.2" style="animation-delay:-2.73s;animation-duration:2.42s"/><circle class="tl a" cx="319.8" cy="501.4" r="2.2" style="animation-delay:-2.73s;animation-duration:3.21s"/><circle class="tl c" cx="344.6" cy="500.7" r="2.6" style="animation-delay:-2.67s;animation-duration:2.58s"/><circle class="tl a" cx="347.5" cy="509.1" r="3" style="animation-delay:-2.40s;animation-duration:3.55s"/><circle class="tl c" cx="321.5" cy="518.0" r="3.4" style="animation-delay:-1.20s;animation-duration:3.50s"/><circle class="tl a" cx="295.6" cy="525.9" r="2.6" style="animation-delay:-2.98s;animation-duration:1.85s"/><circle class="tl a" cx="269.7" cy="533.0" r="3.4" style="animation-delay:-1.83s;animation-duration:2.87s"/><circle class="tl b" cx="243.7" cy="539.2" r="3.4" style="animation-delay:-0.47s;animation-duration:2.79s"/><circle class="tl a" cx="217.8" cy="544.5" r="2.2" style="animation-delay:-2.40s;animation-duration:3.11s"/><circle class="tl a" cx="191.9" cy="548.9" r="2.2" style="animation-delay:-1.30s;animation-duration:3.37s"/><circle class="tl a" cx="165.9" cy="552.4" r="2.6" style="animation-delay:-0.76s;animation-duration:2.33s"/><circle class="tl b" cx="140.0" cy="555.0" r="2.6" style="animation-delay:-0.78s;animation-duration:2.55s"/><circle class="tl a" cx="114.1" cy="556.7" r="2.6" style="animation-delay:-2.73s;animation-duration:2.44s"/><circle class="tl c" cx="88.2" cy="557.6" r="3.4" style="animation-delay:-2.48s;animation-duration:3.38s"/><circle class="tl a" cx="62.2" cy="557.5" r="2.6" style="animation-delay:-1.57s;animation-duration:1.83s"/><circle class="tl a" cx="36.3" cy="556.6" r="3.4" style="animation-delay:-1.83s;animation-duration:3.20s"/><rect class="tt-tr" x="186" y="579" width="28" height="30" rx="4"/><circle class="tt-halo" cx="200" cy="72" r="46"/><path class="tt-star" d="M200.0 46.0 L206.5 63.1 L224.7 64.0 L210.5 75.4 L215.3 93.0 L200.0 83.0 L184.7 93.0 L189.5 75.4 L175.3 64.0 L193.5 63.1 Z"/></svg>
+  <div class="xmas-in">
+    <div class="xmas-txt">
+      <span class="eye">Offre des fêtes · en couple</span>
+      <h2 id="xmas-t">Le réveillon <em>à deux,</em><br>à Casablanca.</h2>
+      <p>Un appartement rien qu'à vous pour passer en 2027 au Maroc. Vous le visitez en vidéo avant de réserver.</p>
+    </div>
+    <div class="xmas-body">
+      <div class="cd" id="cd" aria-label="Temps restant avant le Nouvel An"><div><b data-cd="j">–</b><small>jours</small></div><div><b data-cd="h">–</b><small>heures</small></div><div><b data-cd="m">–</b><small>min</small></div><div><b data-cd="s">–</b><small>sec</small></div></div>
+      <ul class="xmas-list">
+        <li>Studio ou 2 chambres, pour vous deux</li>
+        <li>Visite vidéo de l'appartement</li>
+        <li>Accueil à l'aéroport</li>
+        <li>Guide sur demande pour le soir du 31</li>
+      </ul>
+    </div>
+    <div class="xmas-cta">
+      <a class="btn-wa shine" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20nous%20sommes%20un%20couple%20et%20souhaitons%20profiter%20de%20l%27offre%20r%C3%A9veillon%20%C3%A0%20deux%20(-10%20%25)%20%C3%A0%20Casablanca.%20Nos%20dates%20%3A%20" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/></svg>Réserver notre réveillon</a>
+      <span class="xmas-note" id="xmasNote">−10 % pour les couples jusqu'au 20 décembre · nombre d'appartements limité</span>
+    </div>
+    <div class="xmas-media">
+      <!-- Quand la vidéo couple est prête : remplacer ce bloc par un .phone data-vid comme dans la section Vidéos -->
+      <div class="phone xmas-phone">
+        <span class="xmas-off" id="xmasOff"><b>−10%</b><small>couples</small></span>
+        <div class="phone-screen"><span class="phone-island"></span><span class="phone-home"></span>
+          <div class="xmas-slides"><img src="/img/apt4b.jpg" alt="" loading="lazy"><img src="/img/apt3a.jpg" alt="" loading="lazy"><img src="/img/apt2a.jpg" alt="" loading="lazy"></div>
+          <span class="xmas-tag">Visite vidéo · bientôt</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1205,10 +1320,77 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   var el=document.getElementById('heroWord');
   if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var words=['accueil aéroport','appartements','AEVM','guide privé'],i=0;
+  if(document.documentElement.classList.contains('fetes')&&!document.documentElement.classList.contains('nouvel-an'))words.splice(1,0,'réveillon');
   setInterval(function(){
     el.classList.add('out');
     setTimeout(function(){i=(i+1)%words.length;el.textContent=words[i];el.classList.remove('out');},350);
   },2600);
+})();
+
+// Fêtes : paillettes, carte d'embarquement, compte à rebours, bandeau
+(function(){
+  var h=document.documentElement;
+  if(!h.classList.contains('fetes'))return;
+  var an=h.classList.contains('nouvel-an'),NY=new Date(2027,0,1);
+  // Carte d'embarquement en édition fêtes
+  var meta=document.querySelectorAll('.pass-meta b'),head=document.querySelectorAll('.pass-head span');
+  function days(){return Math.max(0,Math.ceil((NY-new Date())/864e5)-1);}
+  if(meta.length===3){
+    meta[0].textContent=an?'2027':'NYE27';
+    meta[1].textContent=an?'Bonne année':'Réveillon';
+    if(head[1]){var dd=days();head[1].textContent=an?'Bonne année':(dd>0?'Réveillon J-'+dd:'Ce soir');}
+  }
+  // Bandeau : en période de fêtes, il mène à l'offre
+  var rib=document.querySelector('.partner-ribbon a');
+  if(rib&&!an){rib.href='#reveillon';rib.removeAttribute('target');rib.setAttribute('aria-label','Offre réveillon à deux à Casablanca');}
+  if(an)return;
+  // Après le 20 décembre
+  var note=document.getElementById('xmasNote');
+  if(new Date()>=new Date(2026,11,21)){h.classList.add('offre-finie');[].forEach.call(document.querySelectorAll('.pr-fx'),function(e){e.lastChild.textContent='Réveillon à deux à Casablanca · dernières disponibilités';});if(note)note.textContent="Dernières disponibilités · nombre d'appartements limité";}
+  // Compte à rebours jusqu'au 1er janvier 00:00
+  var cd={};['j','h','m','s'].forEach(function(k){cd[k]=document.querySelector('[data-cd="'+k+'"]');});
+  function pad(v){return (v<10?'0':'')+v;}
+  function tick(){
+    var t=Math.max(0,NY-new Date()),sec=Math.floor(t/1000);
+    if(!cd.j)return;
+    cd.j.textContent=Math.floor(sec/86400);cd.h.textContent=pad(Math.floor(sec%86400/3600));
+    cd.m.textContent=pad(Math.floor(sec%3600/60));cd.s.textContent=pad(sec%60);
+  }
+  tick();setInterval(tick,1000);
+})();
+
+// Particules qui tombent sur toute la page : paillettes dorées pendant les fêtes, poussière teal/or le reste de l'année
+(function(){
+  var c=document.getElementById('fall');
+  if(!c||!c.getContext||window.matchMedia('(prefers-reduced-motion: reduce)').matches){if(c)c.remove();return;}
+  var x=c.getContext('2d'),fetes=document.documentElement.classList.contains('fetes'),W,H,dpr,P=[],last=0,run=true;
+  var gold=['212,175,55','232,199,102','201,162,39'],teal=['30,157,139','91,214,194'];
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  function make(top){
+    var star=fetes&&Math.random()<.22,col=(fetes||Math.random()<.5)?gold[Math.floor(Math.random()*3)]:teal[Math.floor(Math.random()*2)];
+    return {x:Math.random()*W,y:top?-10:Math.random()*H,r:star?2.6+Math.random()*2.4:.8+Math.random()*(fetes?2:1.6),
+      v:(fetes?22:12)+Math.random()*(fetes?36:20),sw:Math.random()*Math.PI*2,sa:6+Math.random()*16,ss:.4+Math.random()*.8,
+      a:fetes?.55+Math.random()*.4:.25+Math.random()*.35,star:star,rot:Math.random()*6,tw:Math.random()*6,c:col};
+  }
+  function init(){size();var n=Math.round((W<640?(fetes?26:16):(fetes?55:32)));P=[];for(var i=0;i<n;i++)P.push(make(false));}
+  function drawStar(p,al){x.save();x.translate(p.px,p.y);x.rotate(p.rot);x.fillStyle='rgba('+p.c+','+al+')';x.beginPath();
+    for(var k=0;k<8;k++){var rr=k%2?p.r*.32:p.r*1.6,an=k*Math.PI/4;x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);}x.closePath();x.fill();x.restore();}
+  function frame(t){
+    if(!run)return;
+    var dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      p.y+=p.v*dt;p.sw+=p.ss*dt;p.rot+=dt*.8;p.tw+=dt*3;p.px=p.x+Math.sin(p.sw)*p.sa;
+      if(p.y>H+12){P[i]=make(true);continue;}
+      var al=p.a*(.65+.35*Math.sin(p.tw));
+      if(p.star){drawStar(p,al);}
+      else{var g=x.createRadialGradient(p.px,p.y,0,p.px,p.y,p.r*2.2);g.addColorStop(0,'rgba('+p.c+','+al+')');g.addColorStop(1,'rgba('+p.c+',0)');x.fillStyle=g;x.beginPath();x.arc(p.px,p.y,p.r*2.2,0,6.283);x.fill();}
+    }
+    requestAnimationFrame(frame);
+  }
+  init();requestAnimationFrame(frame);
+  addEventListener('resize',function(){var n=P.length;size();});
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;requestAnimationFrame(frame);}});
 })();
 
 // Carte d'embarquement : les étapes se valident une à une, en boucle
