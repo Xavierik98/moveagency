@@ -411,9 +411,10 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .phone::after{content:'';position:absolute;right:-5px;top:124px;width:3px;height:184px;border-radius:0 2px 2px 0;background:linear-gradient(to bottom,#b4b7bd 0 66px,transparent 66px 150px,#7f838a 150px 184px)}
 .phone:hover{transform:translateY(-8px)}
 .phone-screen{position:relative;aspect-ratio:402/874;border-radius:37px;overflow:hidden;background:#000}
-.phone-screen iframe{position:absolute;left:0;top:50%;width:100%;aspect-ratio:9/16;height:auto;transform:translateY(-50%);border:0;z-index:1}
-.phone-status{position:absolute;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:3px 20px 0 26px;color:#fff;font:600 12px -apple-system,'SF Pro Text',Outfit,sans-serif;z-index:2;pointer-events:none}
-.phone-status svg{height:10px;width:auto;fill:#fff;margin-left:4px}
+/* La vidéo 9:16 remplit tout l'écran (402/874) : légèrement rognée sur les côtés, sans bandes noires */
+.phone-screen iframe{position:absolute;top:0;left:50%;height:100%;width:122.4%;transform:translateX(-50%);border:0;z-index:1;background:#000}
+.phone-status{position:absolute;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:3px 15px 0 24px;color:#fff;font:600 12px -apple-system,'SF Pro Text',Outfit,sans-serif;z-index:2;pointer-events:none}
+.phone-status svg{height:9px;width:auto;fill:#fff;margin-left:3px}
 .phone-home{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:34%;height:4px;border-radius:3px;background:rgba(255,255,255,.85);z-index:2;pointer-events:none}
 .phone-island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:22%;height:19px;border-radius:12px;background:#000;z-index:2;pointer-events:none;box-shadow:inset -7px 0 0 -4px #0c0d12}
 .phone-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:rgba(255,255,255,.8);font-size:12px;font-weight:500;text-decoration:none;background:radial-gradient(circle at 50% 40%,#1c1c22,#000 70%)}
@@ -670,7 +671,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   .btn-wa{padding:13px 22px;font-size:12.5px}
   .gal-card{width:170px;height:220px}
   .facts{margin-bottom:22px}.fact{padding:14px 6px}.fact-n{font-size:21px}.fact-l{font-size:9.5px;margin-top:6px}
-  .phone{width:168px;border-radius:37px;padding:3px}.phone-screen{border-radius:31px}.phone-island{top:7px;height:16px}.phone-status{height:32px;font-size:10.5px;padding:2px 16px 0 21px}.phone::before{top:70px;transform:scaleY(.82);transform-origin:top}.phone::after{top:100px;transform:scaleY(.82);transform-origin:top}
+  .phone-open{font-size:0;left:8px;bottom:16px;padding:6px 9px}.phone-open::after{content:'TikTok \2197';font-size:9.5px}.phone-sound{width:30px;height:30px;right:8px;bottom:14px}.phone-sound svg{width:15px;height:15px}.phone{width:168px;border-radius:37px;padding:3px}.phone-screen{border-radius:31px}.phone-island{top:7px;height:16px}.phone-status{height:32px;font-size:10px;padding:2px 11px 0 19px}.phone-status svg{height:7.5px;margin-left:2px}.phone::before{top:70px;transform:scaleY(.82);transform-origin:top}.phone::after{top:100px;transform:scaleY(.82);transform-origin:top}
   .vids{gap:14px;padding:6px 20px 40px}
   .rv{width:min(250px,74vw);padding:16px 16px 14px;gap:10px}
   .rv-score{margin-top:12px;padding:6px 14px}.rv-score b{font-size:19px}
