@@ -488,7 +488,13 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .rv-score small{font-size:12px;color:var(--ink-45)}
 .rv-list{display:flex;gap:16px;overflow-x:auto;padding:6px 44px 20px;scroll-snap-type:x mandatory;scroll-padding-left:44px;margin-bottom:24px}
 .rv{flex-shrink:0;width:320px;scroll-snap-align:start;background:var(--bg-card);border:1px solid var(--hairline);border-radius:var(--r-l);padding:24px 24px 22px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:14px}
-.rv:first-child{margin-left:auto}.rv:last-child{margin-right:auto}
+.rv-track{display:flex;gap:16px;width:max-content;margin:0 auto}
+/* Défilement automatique de droite à gauche (sens inverse des photos) */
+.rv-list.rv-anim{overflow:hidden;padding-left:0;padding-right:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rv-anim .rv-track{gap:0;margin:0;animation:rvLeft 55s linear infinite}
+.rv-anim .rv{margin-right:16px;scroll-snap-align:none}
+.rv-anim:hover .rv-track,.rv-anim.paused .rv-track{animation-play-state:paused}
+@keyframes rvLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .rv-h{display:flex;align-items:center;gap:12px}
 .rv-h img,.rv-av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
 .rv-n{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none}
@@ -497,7 +503,7 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .rv-t{font-size:13.5px;font-weight:300;line-height:1.7;color:var(--ink-70);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .rv-g{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-45)}
 @media(max-width:880px){.rv-list{padding:6px 20px 20px;scroll-padding-left:20px}.rv{width:min(300px,82vw)}}
-@media(min-width:1280px){.rv{width:232px;padding:22px 20px 20px}}
+
 
 /* ============ Contact ============ */
 .contact{background:linear-gradient(180deg,var(--navy) 0%,var(--night) 100%);padding:96px 0 72px;text-align:center}
@@ -909,7 +915,8 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
       <div class="rv-score"><b>4,7</b><span class="rv-stars" aria-hidden="true">★★★★★</span><small>6 avis Google</small></div>
     </div>
   </div>
-  <div class="rv-list hide-scrollbar stag">
+  <div class="rv-list hide-scrollbar stag" id="rvList">
+   <div class="rv-track">
     <article class="rv">
       <div class="rv-h"><span class="rv-av" style="background:#5C6BC0">C</span><div><span class="rv-n">Chayda K.</span><span class="rv-w"><span class="rv-stars" aria-label="4 étoiles sur 5">★★★★☆</span>  ·  octobre 2026</span></div></div>
       <p class="rv-t">Le studio était parfait et surtout le service client est exceptionnel.</p>
@@ -935,6 +942,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
       <p class="rv-t">Exactement ce dont j’ai besoin, c’est excellent.</p>
       <span class="rv-g">Publié sur Google</span>
     </article>
+   </div>
     <!-- Modèle :
     <article class="rv">
       <div class="rv-h"><span class="rv-av">G</span><div><span class="rv-n">Prénom N.</span><span class="rv-w"><span class="rv-stars">★★★★★</span>  ·  mois année</span></div></div>
@@ -1110,6 +1118,19 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   g.classList.add('gal-anim');
   g.addEventListener('pointerdown',function(){g.classList.add('paused');});
   ['pointerup','pointercancel','pointerleave'].forEach(function(t){g.addEventListener(t,function(){g.classList.remove('paused');});});
+})();
+
+// Avis : défilent de droite à gauche, en boucle
+(function(){
+  var l=document.getElementById('rvList');
+  if(!l||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var track=l.querySelector('.rv-track');
+  [].slice.call(track.children).forEach(function(card){
+    var c=card.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c);
+  });
+  l.classList.add('rv-anim');
+  l.addEventListener('pointerdown',function(){l.classList.add('paused');});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(t){l.addEventListener(t,function(){l.classList.remove('paused');});});
 })();
 
 // Compteurs des chiffres clés
