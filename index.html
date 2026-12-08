@@ -298,21 +298,21 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 
 /* ============ Hero : carte d'embarquement ============ */
 .hero{min-height:94vh;display:flex;align-items:center;padding:calc(118px + var(--ribbon-h)) 0 80px;position:relative;overflow:hidden;background:var(--night)}
-@keyframes heroKen{0%{opacity:0;transform:scale(1.07)}8%{opacity:1;transform:scale(1.03)}88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
 .hero-slides{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroKen 30s ease infinite}
-.hero-slide:nth-child(1){background-image:url('/img/apt5a.jpg');animation-delay:0s}
-.hero-slide:nth-child(2){animation-delay:6s}
-.hero-slide:nth-child(3){animation-delay:12s}
-.hero-slide:nth-child(4){animation-delay:18s}
-.hero-slide:nth-child(5){animation-delay:24s}
+.hero-track{display:flex;height:100%;width:max-content;animation:heroPan 110s linear infinite;will-change:transform}
+.hero-slide{flex-shrink:0;width:max(46vw,440px);height:100%;background-size:cover;background-position:center;background-color:#151820;border-right:2px solid rgba(7,10,17,.55)}
+.hero-slide:nth-child(6){background-image:url('/img/apt5a.jpg')}
+@keyframes heroPan{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:640px){.hero-slide{width:88vw}.hero-track{animation-duration:80s}}
 .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(7,10,17,.9) 0%,rgba(7,10,17,.72) 48%,rgba(7,10,17,.45) 100%)}
 .hero-grid{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 44px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
 .hero-eye{display:flex;align-items:center;gap:10px;font:500 10.5px Outfit,sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:20px;line-height:1.5;animation:up .9s .1s var(--ease) both}
+.hero-word{display:inline-block;color:var(--teal-light);font-weight:600;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.hero-word.out{opacity:0;transform:translateY(-8px)}
 .hero-eye i{width:7px;height:7px;border-radius:50%;background:#25D366;box-shadow:0 0 0 4px rgba(37,211,102,.2);flex-shrink:0;animation:livePulse 2s ease-in-out infinite}
 @keyframes livePulse{50%{box-shadow:0 0 0 7px rgba(37,211,102,0)}}
 .hero h1{font-family:'Playfair Display',serif;font-weight:300;color:#fff;margin-bottom:18px}
-.hero-title{display:block;font-size:clamp(38px,4.4vw,60px);line-height:1.04;letter-spacing:-1.5px;animation:up 1s .2s var(--ease) both}
+.hero-title{display:block;font-size:clamp(36px,3.9vw,54px);line-height:1.04;letter-spacing:-1.5px;animation:up 1s .2s var(--ease) both}
 .hero-title em{font-style:italic;color:var(--teal-light)}
 .hero-sub{font-size:clamp(15px,1.5vw,17.5px);font-weight:300;color:rgba(255,255,255,.8);max-width:480px;line-height:1.65;margin-bottom:30px;animation:up 1s .32s var(--ease) both}
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin-bottom:26px;animation:up 1s .44s var(--ease) both}
@@ -336,7 +336,7 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .pass-head span:first-child{display:flex;align-items:center;gap:8px;color:#141416}
 .pass-head img{width:22px;height:22px;border-radius:6px}
 .pass-route{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:6px;margin:22px 0 18px}
-.pass-route b{display:block;font:400 40px/1 'Playfair Display',serif;letter-spacing:-1px}
+.pass-route b{display:block;font:400 38px/1 'Playfair Display',serif;letter-spacing:-1px}
 .pass-route small{display:block;font-size:10.5px;color:#7a7a80;margin-top:6px}
 .pass-route>div:last-child{text-align:right}
 .pass-arc{position:relative;height:46px;margin-bottom:22px}
@@ -481,6 +481,23 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .form-btn:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
 @media(max-width:880px){.phone-row{flex-direction:column}.prefix-sel{width:100%}}
 
+/* ============ Avis Google ============ */
+.rv-score{display:inline-flex;align-items:center;gap:10px;margin-top:18px;text-decoration:none;color:var(--ink);background:var(--bg-card);border:1px solid var(--hairline);border-radius:var(--r-pill);padding:9px 18px;box-shadow:var(--shadow-s)}
+.rv-score b{font:400 24px/1 'Playfair Display',serif}
+.rv-stars{color:#F5B300;letter-spacing:2px;font-size:15px}
+.rv-score small{font-size:12px;color:var(--ink-45)}
+.rv-list{display:flex;gap:16px;overflow-x:auto;padding:6px 44px 20px;scroll-snap-type:x mandatory;scroll-padding-left:44px;margin-bottom:24px}
+.rv{flex-shrink:0;width:320px;scroll-snap-align:start;background:var(--bg-card);border:1px solid var(--hairline);border-radius:var(--r-l);padding:24px 24px 22px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:14px}
+.rv:first-child{margin-left:auto}.rv:last-child{margin-right:auto}
+.rv-h{display:flex;align-items:center;gap:12px}
+.rv-h img,.rv-av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.rv-n{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.rv-w{display:block;font-size:11.5px;color:var(--ink-45)}
+.rv-w .rv-stars{font-size:12px;letter-spacing:1px}
+.rv-t{font-size:13.5px;font-weight:300;line-height:1.7;color:var(--ink-70);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.rv-g{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-45)}
+@media(max-width:880px){.rv-list{padding:6px 20px 20px;scroll-padding-left:20px}.rv{width:min(300px,82vw)}}
+
 /* ============ Contact ============ */
 .contact{background:linear-gradient(180deg,var(--navy) 0%,var(--night) 100%);padding:96px 0 72px;text-align:center}
 .contact-in{display:flex;flex-direction:column;align-items:center}
@@ -565,7 +582,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 
 .fact{transition:transform .4s var(--spring),box-shadow .4s var(--ease),background .4s var(--ease)}
 .fact:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.stag>*{opacity:1;transform:none}.hero-slide:nth-child(1){opacity:1}.menu-links a,.menu-wa,.menu-foot{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.stag>*{opacity:1;transform:none}.hero-track{transform:translateX(-50%)}.menu-links a,.menu-wa,.menu-foot{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -596,8 +613,8 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
     <span class="nav-brand">Move Agency</span>
   </a>
   <div class="nav-r">
-    <a class="nav-a" href="#aevm">AEVM</a>
     <a class="nav-a" href="#location">Appartements</a>
+    <a class="nav-a" href="#aevm">AEVM</a>
     <a class="nav-a" href="#videos">Vidéos</a>
     <a class="nav-a" href="#packs">Tarifs</a>
     <a class="nav-a" href="#contact">Contact</a>
@@ -612,8 +629,8 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 <div class="menu" id="menu" aria-hidden="true">
   <p class="menu-k">Menu</p>
   <nav class="menu-links" aria-label="Menu principal">
-    <a href="#aevm"><i>01</i>Voyager<small>Dossier AEVM, accueil aéroport</small></a>
-    <a href="#location"><i>02</i>Appartements<small>Studio, 2 ou 3 chambres</small></a>
+    <a href="#location"><i>01</i>Appartements<small>Studio, 2 ou 3 chambres</small></a>
+    <a href="#aevm"><i>02</i>AEVM<small>Dossier pour le Maroc</small></a>
     <a href="#videos"><i>03</i>Vidéos<small>Nos séjours en images</small></a>
     <a href="#packs"><i>04</i>Tarifs<small>Particuliers &amp; entreprises</small></a>
     <a href="#contact"><i>05</i>Contact<small>Réponse sous 24h</small></a>
@@ -629,46 +646,53 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 </div>
 
 <section class="hero" id="top">
-  <div class="hero-slides">
-    <div class="hero-slide"></div>
-    <div class="hero-slide" data-bg="/img/apt2a.jpg"></div>
-    <div class="hero-slide" data-bg="/img/apt3b.jpg"></div>
-    <div class="hero-slide" data-bg="/img/apt4a.jpg"></div>
-    <div class="hero-slide" data-bg="/img/apt2b.jpg"></div>
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-track">
+      <div class="hero-slide" data-bg="/img/apt5a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt2a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt3b.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt4a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt2b.jpg"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide" data-bg="/img/apt2a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt3b.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt4a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt2b.jpg"></div>
+    </div>
   </div>
   <div class="hero-overlay"></div>
 
   <div class="hero-grid">
     <div>
-      <h1><span class="hero-eye"><i aria-hidden="true"></i>Move Agency · Agence de voyage</span><span class="hero-title">Brazzaville → Maroc,<br><em>on s'occupe de tout.</em></span></h1>
-      <p class="hero-sub">AEVM, accueil à l'aéroport et appartement meublé à Casablanca. Vous voyagez, on gère le reste.</p>
+      <h1><span class="hero-eye"><i aria-hidden="true"></i><span>Move Agency · <span class="hero-word" id="heroWord">accueil aéroport</span> au Maroc</span></span><span class="hero-title">Votre séjour au&nbsp;Maroc,<br><em>on s'occupe de tout.</em></span></h1>
+      <p class="hero-sub">Appartements meublés en courte durée à Casablanca, ouverts à tous. Accueil à l'aéroport et dossier AEVM si besoin.</p>
       <div class="svc">
-        <a class="svc-i" href="#aevm"><span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg></span><span class="svc-t">AEVM</span><span class="svc-p">dès <b>800 DH</b></span></a>
-        <a class="svc-i" href="#location"><span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg></span><span class="svc-t">Appartements</span><span class="svc-p">courte durée</span></a>
+        <a class="svc-i" href="#location"><span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg></span><span class="svc-t">Appartements</span><span class="svc-p">studio à 3 ch.</span></a>
         <a class="svc-i" href="#packs"><span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M5 17h14M6 17l1.5-5.5A2 2 0 019.4 10h5.2a2 2 0 011.9 1.5L18 17M7 17v2.5M17 17v2.5"/></svg></span><span class="svc-t">Accueil aéroport</span><span class="svc-p"><b>400 DH</b></span></a>
+        <a class="svc-i" href="#aevm"><span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg></span><span class="svc-t">AEVM</span><span class="svc-p">dès <b>800 DH</b></span></a>
       </div>
       <div class="hero-act">
-        <a class="btn-wa shine" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20pr%C3%A9pare%20un%20voyage%20au%20Maroc." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/></svg>Préparer mon voyage</a>
-        <span class="hero-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>100&nbsp;% des dossiers AEVM validés · réponse sous 24h</span>
+        <a class="btn-wa shine" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20pr%C3%A9pare%20un%20s%C3%A9jour%20au%20Maroc." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/></svg>Préparer mon séjour</a>
+        <span class="hero-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Réponse sous 24h, 7j/7 · équipe sur place à Casablanca</span>
       </div>
     </div>
 
     <div class="pass-wrap">
-      <div class="pass" id="pass" role="img" aria-label="Votre voyage Brazzaville – Casablanca avec Move Agency : AEVM validé, accueil à l'aéroport, appartement prêt.">
+      <div class="pass" id="pass" role="img" aria-label="Votre arrivée à Casablanca avec Move Agency : accueil à l'aéroport, appartement prêt, AEVM si besoin.">
         <div class="pass-top">
           <div class="pass-head"><span><img src="/logo-nav.jpg" alt="" width="22" height="22">Move Agency</span><span>Embarquement</span></div>
           <div class="pass-route">
-            <div><b>BZV</b><small>Brazzaville</small></div>
+            <div><b>VOUS</b><small>D'où que vous veniez</small></div>
             <div class="pass-arc"><svg viewBox="0 0 120 46" preserveAspectRatio="none"><path d="M4 40 Q60 -14 116 40"/></svg><span class="pass-plane"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></div>
             <div><b>CMN</b><small>Casablanca</small></div>
           </div>
-          <div class="pass-meta"><div><small>Passager</small><b>Vous</b></div><div><small>Classe</small><b>Sans stress</b></div><div><small>Porte</small><b>WhatsApp</b></div></div>
+          <div class="pass-meta"><div><small>Destination</small><b>Casablanca</b></div><div><small>Classe</small><b>Sans stress</b></div><div><small>Porte</small><b>WhatsApp</b></div></div>
         </div>
         <div class="pass-cut"></div>
         <ul class="pass-steps">
-          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>AEVM</b><small>Validé avant le départ</small></span><em>OK</em></li>
           <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Accueil à l'aéroport</b><small>Quelqu'un vous attend</small></span><em>OK</em></li>
-          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Appartement</b><small>Clés en main à Casablanca</small></span><em>OK</em></li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Appartement</b><small>Studio, 2 ou 3 chambres</small></span><em>OK</em></li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>AEVM</b><small>Si besoin, on s'en charge</small></span><em>OK</em></li>
         </ul>
         <div class="pass-code"></div>
       </div>
@@ -676,12 +700,40 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   </div>
 </section>
 
-<section class="sec" id="aevm">
+<section class="sec" id="location">
   <div class="wrap">
     <div class="head rev">
-      <span class="eye">Voyager au Maroc</span>
+      <span class="eye">Louer à Casablanca</span>
+      <h2 class="disp">Appartements<br><em>haut standing</em></h2>
+      <p>Meublés et équipés, en courte durée à Maarif, au CFC et à Bourgogne. Ouverts à tous, avec ou sans voyage organisé.</p>
+      <div class="ptags"><span class="ptag-pill">Studio</span><span class="ptag-pill">2 chambres</span><span class="ptag-pill">3 chambres</span></div>
+    </div>
+  </div>
+  <div class="gal-scroll hide-scrollbar stag" id="apt-gallery">
+   <div class="gal-track">
+    <div class="gal-card"><img src="/img/apt5a.jpg" alt="Appartement à Maarif, salon lumineux" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
+    <div class="gal-card"><img src="/img/apt2a.jpg" alt="Appartement au CFC, salon moderne" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
+    <div class="gal-card"><img src="/img/apt3b.jpg" alt="Appartement à Bourgogne, pièce à vivre" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
+    <div class="gal-card"><img src="/img/apt4a.jpg" alt="Appartement à Maarif, séjour" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
+    <div class="gal-card"><img src="/img/apt3a.jpg" alt="Appartement au CFC, design contemporain" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
+    <div class="gal-card"><img src="/img/apt1a.jpg" alt="Appartement à Bourgogne, salle de bain" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
+    <div class="gal-card"><img src="/img/apt2b.jpg" alt="Appartement à Maarif, pièce lumineuse" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
+    <div class="gal-card"><img src="/img/apt4b.jpg" alt="Appartement au CFC, tout confort" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
+    <div class="gal-card"><img src="/img/apt5b.jpg" alt="Appartement à Bourgogne, cuisine équipée" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
+    <div class="gal-card"><img src="/img/apt1b.jpg" alt="Appartement à Maarif, entrée" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
+   </div>
+  </div>
+  <div class="btn-row rev">
+    <a href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20location%20courte%20dur%C3%A9e%20d%27un%20appartement%20(studio%2C%202%20ou%203%20chambres)%20%C3%A0%20Casablanca.%20Pouvez-vous%20me%20donner%20les%20tarifs%20et%20disponibilit%C3%A9s%20%3F" target="_blank" rel="noopener" onclick="showBanner()" class="btn-s btn-dark">Demander les disponibilités &rarr;</a>
+  </div>
+</section>
+
+<section class="sec-soft" id="aevm">
+  <div class="wrap">
+    <div class="head rev">
+      <span class="eye">Depuis le Congo · Brazzaville → Casablanca</span>
       <h2 class="disp">Votre <em>AEVM,</em><br>sans paperasse.</h2>
-      <p>Obligatoire pour entrer au Maroc. On monte votre dossier et on le suit jusqu'à validation.</p>
+      <p>Obligatoire pour les voyageurs congolais. On monte votre dossier et on le suit jusqu'à validation.</p>
     </div>
     <div class="facts stag">
       <div class="fact"><div class="fact-n"><span data-count="100">100</span>&nbsp;%</div><div class="fact-l">dossiers validés</div></div>
@@ -710,34 +762,6 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
         <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Relevé bancaire</div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="sec-soft" id="location">
-  <div class="wrap">
-    <div class="head rev">
-      <span class="eye">Louer à Casablanca</span>
-      <h2 class="disp">Appartements<br><em>haut standing</em></h2>
-      <p>Meublés et équipés, en courte durée à Maarif, au CFC et à Bourgogne. Avec ou sans voyage organisé.</p>
-      <div class="ptags"><span class="ptag-pill">Studio</span><span class="ptag-pill">2 chambres</span><span class="ptag-pill">3 chambres</span></div>
-    </div>
-  </div>
-  <div class="gal-scroll hide-scrollbar stag" id="apt-gallery">
-   <div class="gal-track">
-    <div class="gal-card"><img src="/img/apt5a.jpg" alt="Appartement à Maarif, salon lumineux" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
-    <div class="gal-card"><img src="/img/apt2a.jpg" alt="Appartement au CFC, salon moderne" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
-    <div class="gal-card"><img src="/img/apt3b.jpg" alt="Appartement à Bourgogne, pièce à vivre" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
-    <div class="gal-card"><img src="/img/apt4a.jpg" alt="Appartement à Maarif, séjour" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
-    <div class="gal-card"><img src="/img/apt3a.jpg" alt="Appartement au CFC, design contemporain" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
-    <div class="gal-card"><img src="/img/apt1a.jpg" alt="Appartement à Bourgogne, salle de bain" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
-    <div class="gal-card"><img src="/img/apt2b.jpg" alt="Appartement à Maarif, pièce lumineuse" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
-    <div class="gal-card"><img src="/img/apt4b.jpg" alt="Appartement au CFC, tout confort" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
-    <div class="gal-card"><img src="/img/apt5b.jpg" alt="Appartement à Bourgogne, cuisine équipée" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
-    <div class="gal-card"><img src="/img/apt1b.jpg" alt="Appartement à Maarif, entrée" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
-   </div>
-  </div>
-  <div class="btn-row rev">
-    <a href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20location%20courte%20dur%C3%A9e%20d%27un%20appartement%20(studio%2C%202%20ou%203%20chambres)%20%C3%A0%20Casablanca.%20Pouvez-vous%20me%20donner%20les%20tarifs%20et%20disponibilit%C3%A9s%20%3F" target="_blank" rel="noopener" onclick="showBanner()" class="btn-s btn-dark">Demander les disponibilités &rarr;</a>
   </div>
 </section>
 
@@ -873,6 +897,21 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   </div>
 </section>
 
+<section class="sec" id="avis" hidden>
+  <div class="wrap">
+    <div class="head rev">
+      <span class="eye">Avis Google</span>
+      <h2 class="disp">Ce que disent <em>nos clients.</em></h2>
+      <a class="rv-score" id="rvScore" target="_blank" rel="noopener"><b id="rvRating"></b><span class="rv-stars" id="rvStars" aria-hidden="true"></span><small id="rvCount"></small></a>
+    </div>
+  </div>
+  <div class="rv-list hide-scrollbar" id="rvList"></div>
+  <div class="btn-row rev">
+    <a class="btn-s btn-dark" id="rvWrite" target="_blank" rel="noopener">Laisser un avis &rarr;</a>
+    <a class="btn-line" id="rvAll" target="_blank" rel="noopener">Voir tous les avis sur Google &rarr;</a>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="wrap contact-in rev">
     <span class="eye">Contact</span>
@@ -889,10 +928,10 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
     <svg class="foot-notch" viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H600L530 52H70Z"/></svg>
     <div class="foot-top">
       <a class="foot-brand" href="#top" aria-label="Move Agency, retour en haut"><img src="/logo-nav.jpg" alt="" width="52" height="52" loading="lazy"><span>Move Agency</span></a>
-      <p>Votre voyage au Maroc et votre appartement à Casablanca, organisés de A à Z depuis Brazzaville.</p>
+      <p>Appartements meublés à Casablanca, accueil à l'aéroport et AEVM, organisés de A à Z.</p>
     </div>
     <nav class="foot-cols" aria-label="Plan du site">
-      <div><b>Services</b><a href="#aevm">Dossier AEVM</a><a href="#location">Appartements</a><a href="#packs">Tarifs</a><a href="#packs" onclick="showTab('pro')">Entreprises</a><a href="#videos">Vidéos</a></div>
+      <div><b>Services</b><a href="#location">Appartements</a><a href="#aevm">Dossier AEVM</a><a href="#packs">Tarifs</a><a href="#packs" onclick="showTab('pro')">Entreprises</a><a href="#videos">Vidéos</a></div>
       
       <div><b>Contact</b><a href="https://wa.me/212755861462" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+212755861462" title="+212 7 55 86 14 62">Appeler</a><a href="mailto:contact@moveagency242.com" title="contact@moveagency242.com">E-mail</a></div>
       <div><b>Réseaux</b><a href="https://www.instagram.com/moveagency242/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@moveagency242_" target="_blank" rel="noopener">TikTok</a><a href="https://www.tiktok.com/@move_212" target="_blank" rel="noopener">TikTok @move_212</a></div>
@@ -1000,6 +1039,17 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});
 })();
 
+// Mot qui change dans le bandeau du haut
+(function(){
+  var el=document.getElementById('heroWord');
+  if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var words=['accueil aéroport','appartements','AEVM','séjours'],i=0;
+  setInterval(function(){
+    el.classList.add('out');
+    setTimeout(function(){i=(i+1)%words.length;el.textContent=words[i];el.classList.remove('out');},350);
+  },2600);
+})();
+
 // Carte d'embarquement : les étapes se valident une à une, en boucle
 (function(){
   var items=document.querySelectorAll('#pass .pass-steps li');
@@ -1027,6 +1077,41 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   g.classList.add('gal-anim');
   g.addEventListener('pointerdown',function(){g.classList.add('paused');});
   ['pointerup','pointercancel','pointerleave'].forEach(function(t){g.addEventListener(t,function(){g.classList.remove('paused');});});
+})();
+
+// Avis Google en direct (via /api/reviews) ; la section reste cachée si rien n'arrive
+(function(){
+  if(!window.fetch)return;
+  fetch('/api/reviews').then(function(r){return r.ok?r.json():null;}).then(function(d){
+    if(!d||!d.reviews||!d.reviews.length)return;
+    var sec=document.getElementById('avis');
+    function stars(n){var r=Math.round(n);return '\u2605\u2605\u2605\u2605\u2605'.slice(0,r)+'\u2606\u2606\u2606\u2606\u2606'.slice(0,5-r);}
+    if(d.rating){
+      document.getElementById('rvRating').textContent=String(d.rating.toFixed(1)).replace('.',',');
+      document.getElementById('rvStars').textContent=stars(d.rating);
+      document.getElementById('rvCount').textContent=d.count+' avis Google';
+      document.getElementById('rvScore').href=d.url;
+    }else{document.getElementById('rvScore').remove();}
+    document.getElementById('rvAll').href=d.url;
+    document.getElementById('rvWrite').href=d.writeUrl;
+    var list=document.getElementById('rvList');
+    d.reviews.forEach(function(v){
+      var card=document.createElement('article');card.className='rv';
+      var h=document.createElement('div');h.className='rv-h';
+      var av;
+      if(v.photo){av=document.createElement('img');av.src=v.photo;av.alt='';av.loading='lazy';av.referrerPolicy='no-referrer';av.width=40;av.height=40;}
+      else{av=document.createElement('span');av.className='rv-av';av.textContent=(v.author||'?').charAt(0).toUpperCase();}
+      var who=document.createElement('div');
+      var n=document.createElement(v.authorUrl?'a':'span');n.className='rv-n';n.textContent=v.author;
+      if(v.authorUrl){n.href=v.authorUrl;n.target='_blank';n.rel='noopener';}
+      var w=document.createElement('span');w.className='rv-w';var st=document.createElement('span');st.className='rv-stars';st.textContent=stars(v.rating);w.appendChild(st);if(v.when)w.appendChild(document.createTextNode('  ·  '+v.when));
+      who.appendChild(n);who.appendChild(w);h.appendChild(av);h.appendChild(who);
+      var t=document.createElement('p');t.className='rv-t';t.textContent=v.text;
+      var g=document.createElement('span');g.className='rv-g';g.textContent='Publié sur Google';
+      card.appendChild(h);card.appendChild(t);card.appendChild(g);list.appendChild(card);
+    });
+    sec.hidden=false;
+  }).catch(function(){});
 })();
 
 // Compteurs des chiffres clés
