@@ -705,14 +705,19 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   .form-box{padding:20px 16px}
 }
 @media(max-width:360px){.hero-title{font-size:25px}.pass-wrap{zoom:.44}}
+/* ============ Fonds vivants ============ */
+/* Halos teal et or qui dérivent lentement derrière le contenu des sections claires */
+.sec,.sec-soft{position:relative;isolation:isolate;overflow:hidden}
+.sec::before,.sec-soft::before{content:'';position:absolute;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side at 22% 30%,rgba(30,157,139,.18),transparent),radial-gradient(closest-side at 78% 68%,rgba(212,175,55,.16),transparent),radial-gradient(closest-side at 60% 12%,rgba(91,214,194,.12),transparent);background-size:60% 60%,55% 55%,45% 45%;background-repeat:no-repeat;background-position:10% 20%,90% 80%,60% 0%;animation:halo 18s ease-in-out infinite alternate}
+.sec-soft::before{animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes halo{0%{transform:translate3d(-4%,-3%,0) rotate(0deg) scale(1)}50%{transform:translate3d(5%,4%,0) rotate(8deg) scale(1.08)}100%{transform:translate3d(-2%,6%,0) rotate(-6deg) scale(1.02)}}
+[data-theme="dark"] .sec::before,[data-theme="dark"] .sec-soft::before{opacity:.7}
+/* Particules qui tombent sur toute la page (dessinées par JS) */
+#fall{position:fixed;inset:0;width:100%;height:100%;z-index:150;pointer-events:none}
 /* ============ Fêtes 2026-2027 ============ */
 .pr-fx,.pr-an{display:none}
 html.fetes:not(.nouvel-an) .pr-fx{display:inline-flex}
 html.nouvel-an .pr-an{display:inline-flex}
-.glitter{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.glitter i{position:absolute;top:-12px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#FFF6D5 0%,#E8C766 45%,rgba(212,175,55,0) 70%);opacity:0;animation:gFall var(--d) linear var(--dl) infinite}
-.glitter i.st{border-radius:0;background:#F4E4BC;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-@keyframes gFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:.95}85%{opacity:.8}100%{transform:translate3d(var(--x),var(--h,900px),0) rotate(220deg);opacity:0}}
 .xmas{display:none;position:relative;overflow:hidden;color:#fff;padding:72px 0;background:radial-gradient(90% 70% at 85% 0%,#3a2a0a 0%,rgba(58,42,10,0) 60%),radial-gradient(70% 60% at 0% 100%,#2a0d14 0%,rgba(42,13,20,0) 60%),#0a0b11}
 html.fetes:not(.nouvel-an) .xmas{display:block}
 .xmas-in{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:0 44px;display:grid;grid-template-columns:1fr 260px;grid-template-areas:"txt media" "body media" "cta media";column-gap:56px;align-items:center}
@@ -801,6 +806,7 @@ if(f||n)h.classList.add('fetes');if(n)h.classList.add('nouvel-an');})();
 </div>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="fall" aria-hidden="true"></canvas>
 
 <div class="menu" id="menu" aria-hidden="true">
   <p class="menu-k">Menu</p>
@@ -1302,22 +1308,6 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   var h=document.documentElement;
   if(!h.classList.contains('fetes'))return;
   var an=h.classList.contains('nouvel-an'),NY=new Date(2027,0,1);
-  // Paillettes dorées dans le hero et la section réveillon
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    [document.querySelector('.hero-overlay'),document.querySelector('.xmas-in')].forEach(function(ref){
-      if(!ref||ref.offsetParent===null&&!ref.closest('.hero'))return;
-      var g=document.createElement('div');g.className='glitter';g.setAttribute('aria-hidden','true');
-      var n=window.innerWidth<640?16:30,ht=ref.parentNode.offsetHeight+40;
-      for(var k=0;k<n;k++){
-        var i=document.createElement('i');
-        if(k%5===0)i.className='st';
-        var sz=(k%5===0?7:3)+Math.random()*4;
-        i.style.cssText='left:'+(Math.random()*100)+'%;--s:'+sz.toFixed(1)+'px;--d:'+(7+Math.random()*7).toFixed(1)+'s;--dl:-'+(Math.random()*14).toFixed(1)+'s;--x:'+(Math.random()*80-40).toFixed(0)+'px;--h:'+ht+'px';
-        g.appendChild(i);
-      }
-      ref.parentNode.insertBefore(g,ref.nextSibling);
-    });
-  }
   // Carte d'embarquement en édition fêtes
   var meta=document.querySelectorAll('.pass-meta b'),head=document.querySelectorAll('.pass-head span');
   function days(){return Math.max(0,Math.ceil((NY-new Date())/864e5)-1);}
@@ -1343,6 +1333,40 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
     cd.m.textContent=pad(Math.floor(sec%3600/60));cd.s.textContent=pad(sec%60);
   }
   tick();setInterval(tick,1000);
+})();
+
+// Particules qui tombent sur toute la page : paillettes dorées pendant les fêtes, poussière teal/or le reste de l'année
+(function(){
+  var c=document.getElementById('fall');
+  if(!c||!c.getContext||window.matchMedia('(prefers-reduced-motion: reduce)').matches){if(c)c.remove();return;}
+  var x=c.getContext('2d'),fetes=document.documentElement.classList.contains('fetes'),W,H,dpr,P=[],last=0,run=true;
+  var gold=['212,175,55','232,199,102','201,162,39'],teal=['30,157,139','91,214,194'];
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  function make(top){
+    var star=fetes&&Math.random()<.22,col=(fetes||Math.random()<.5)?gold[Math.floor(Math.random()*3)]:teal[Math.floor(Math.random()*2)];
+    return {x:Math.random()*W,y:top?-10:Math.random()*H,r:star?2.6+Math.random()*2.4:.8+Math.random()*(fetes?2:1.6),
+      v:(fetes?22:12)+Math.random()*(fetes?36:20),sw:Math.random()*Math.PI*2,sa:6+Math.random()*16,ss:.4+Math.random()*.8,
+      a:fetes?.55+Math.random()*.4:.25+Math.random()*.35,star:star,rot:Math.random()*6,tw:Math.random()*6,c:col};
+  }
+  function init(){size();var n=Math.round((W<640?(fetes?26:16):(fetes?55:32)));P=[];for(var i=0;i<n;i++)P.push(make(false));}
+  function drawStar(p,al){x.save();x.translate(p.px,p.y);x.rotate(p.rot);x.fillStyle='rgba('+p.c+','+al+')';x.beginPath();
+    for(var k=0;k<8;k++){var rr=k%2?p.r*.32:p.r*1.6,an=k*Math.PI/4;x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);}x.closePath();x.fill();x.restore();}
+  function frame(t){
+    if(!run)return;
+    var dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];
+      p.y+=p.v*dt;p.sw+=p.ss*dt;p.rot+=dt*.8;p.tw+=dt*3;p.px=p.x+Math.sin(p.sw)*p.sa;
+      if(p.y>H+12){P[i]=make(true);continue;}
+      var al=p.a*(.65+.35*Math.sin(p.tw));
+      if(p.star){drawStar(p,al);}
+      else{var g=x.createRadialGradient(p.px,p.y,0,p.px,p.y,p.r*2.2);g.addColorStop(0,'rgba('+p.c+','+al+')');g.addColorStop(1,'rgba('+p.c+',0)');x.fillStyle=g;x.beginPath();x.arc(p.px,p.y,p.r*2.2,0,6.283);x.fill();}
+    }
+    requestAnimationFrame(frame);
+  }
+  init();requestAnimationFrame(frame);
+  addEventListener('resize',function(){var n=P.length;size();});
+  document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;requestAnimationFrame(frame);}});
 })();
 
 // Carte d'embarquement : les étapes se valident une à une, en boucle
