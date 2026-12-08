@@ -1,4 +1,12 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "moveagency.vercel.app" }],
+      "destination": "https://www.moveagency242.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(MoveAgency\\.htm|signature-email\\.html|signature-outlook\\.htm)",
