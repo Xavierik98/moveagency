@@ -411,8 +411,9 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .phone::after{content:'';position:absolute;right:-5px;top:124px;width:3px;height:184px;border-radius:0 2px 2px 0;background:linear-gradient(to bottom,#b4b7bd 0 66px,transparent 66px 150px,#7f838a 150px 184px)}
 .phone:hover{transform:translateY(-8px)}
 .phone-screen{position:relative;aspect-ratio:402/874;border-radius:37px;overflow:hidden;background:#000}
-/* La vidéo 9:16 remplit tout l'écran (402/874) : légèrement rognée sur les côtés, sans bandes noires */
-.phone-screen iframe{position:absolute;top:0;left:50%;height:100%;width:122.4%;transform:translateX(-50%);border:0;z-index:1;background:#000}
+/* Lecteur rendu en 540x960 puis réduit par fitPlayer() : la vidéo remplit l'écran
+   et le bandeau du haut ajouté par TikTok (avatar, nom, logo) sort du cadre */
+.phone-screen iframe{position:absolute;top:0;left:0;width:540px;height:960px;transform-origin:0 0;border:0;z-index:1;background:#000}
 .phone-status{position:absolute;top:0;left:0;right:0;height:38px;display:flex;align-items:center;justify-content:space-between;padding:3px 15px 0 24px;color:#fff;font:600 12px -apple-system,'SF Pro Text',Outfit,sans-serif;z-index:2;pointer-events:none}
 .phone-status svg{height:9px;width:auto;fill:#fff;margin-left:3px}
 .phone-home{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:34%;height:4px;border-radius:3px;background:rgba(255,255,255,.85);z-index:2;pointer-events:none}
@@ -1322,7 +1323,18 @@ function showTab(t){
     f.tabIndex=-1;
     o.p.querySelector('.phone-screen').insertBefore(f,o.p.querySelector('.phone-island'));
     o.f=f;
+    fitPlayer(o);
   }
+  // Bandeau TikTok en haut du lecteur (~70 px, taille fixe) : on le pousse au-dessus de l'écran
+  var PW=540,PH=960,CROP=110;
+  function fitPlayer(o){
+    if(!o.f)return;
+    var sc=o.p.querySelector('.phone-screen'),w=sc.clientWidth,h=sc.clientHeight;
+    if(!w||!h)return;
+    var k=Math.max(w/PW,h/(PH-CROP));
+    o.f.style.transform='translate('+((w-PW*k)/2)+'px,'+(-CROP*k)+'px) scale('+k+')';
+  }
+  window.addEventListener('resize',function(){st.forEach(fitPlayer);});
   // Joue les vidéos bien visibles, met en pause les autres
   function sync(o){
     var want=o.vis>=0.5;
