@@ -389,7 +389,13 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .ptag-pill{font-size:11px;font-weight:500;color:var(--teal);background:var(--teal-10);border:1px solid var(--teal-20);border-radius:var(--r-pill);padding:7px 14px}
 .gal-scroll{display:flex;gap:16px;overflow-x:auto;padding:4px 44px 14px;scroll-snap-type:x mandatory;scroll-padding-left:44px;margin-bottom:30px}
 .gal-card{position:relative;flex-shrink:0;width:280px;height:350px;border-radius:var(--r-l);overflow:hidden;scroll-snap-align:start;box-shadow:var(--shadow-s);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.gal-card:first-child{margin-left:auto}.gal-card:last-child{margin-right:auto}
+.gal-track{display:flex;gap:16px;width:max-content;margin:0 auto}
+/* Défilement automatique de gauche à droite (activé par le script) */
+.gal-scroll.gal-anim{overflow:hidden;padding-left:0;padding-right:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal-anim .gal-track{gap:0;margin:0;animation:galRight var(--gal-dur,70s) linear infinite}
+.gal-anim .gal-card{margin-right:16px;scroll-snap-align:none}
+.gal-anim:hover .gal-track,.gal-anim.paused .gal-track{animation-play-state:paused}
+@keyframes galRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .gal-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
 .gal-card img{width:100%;height:100%;object-fit:cover;display:block}
 .gal-cap{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(10,10,14,.5);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);padding:8px 14px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.18)}
@@ -717,6 +723,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
     </div>
   </div>
   <div class="gal-scroll hide-scrollbar stag" id="apt-gallery">
+   <div class="gal-track">
     <div class="gal-card"><img src="/img/apt5a.jpg" alt="Appartement à Maarif, salon lumineux" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
     <div class="gal-card"><img src="/img/apt2a.jpg" alt="Appartement au CFC, salon moderne" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
     <div class="gal-card"><img src="/img/apt3b.jpg" alt="Appartement à Bourgogne, pièce à vivre" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
@@ -727,6 +734,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
     <div class="gal-card"><img src="/img/apt4b.jpg" alt="Appartement au CFC, tout confort" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
     <div class="gal-card"><img src="/img/apt5b.jpg" alt="Appartement à Bourgogne, cuisine équipée" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
     <div class="gal-card"><img src="/img/apt1b.jpg" alt="Appartement à Maarif, entrée" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
+   </div>
   </div>
   <div class="btn-row rev">
     <a href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20location%20courte%20dur%C3%A9e%20d%27un%20appartement%20(studio%2C%202%20ou%203%20chambres)%20%C3%A0%20Casablanca.%20Pouvez-vous%20me%20donner%20les%20tarifs%20et%20disponibilit%C3%A9s%20%3F" target="_blank" rel="noopener" onclick="showBanner()" class="btn-s btn-dark">Demander les disponibilités &rarr;</a>
@@ -1003,6 +1011,22 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   }
   run();
   if(!still)setInterval(run,9000);
+})();
+
+// Galerie : les photos défilent de gauche à droite, en boucle
+(function(){
+  var g=document.getElementById('apt-gallery');
+  if(!g||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var track=g.querySelector('.gal-track');
+  [].slice.call(track.children).forEach(function(card){
+    var c=card.cloneNode(true);
+    c.setAttribute('aria-hidden','true');
+    var img=c.querySelector('img');img.alt='';img.loading='lazy';
+    track.appendChild(c);
+  });
+  g.classList.add('gal-anim');
+  g.addEventListener('pointerdown',function(){g.classList.add('paused');});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(t){g.addEventListener(t,function(){g.classList.remove('paused');});});
 })();
 
 // Compteurs des chiffres clés
