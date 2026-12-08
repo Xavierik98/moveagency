@@ -594,6 +594,10 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 .sound-on .phone-sound .on{display:block}.sound-on .phone-sound .off{display:none}
 .touched .phone-sound{animation:none}
 .no-player .phone-sound,.no-player .phone-open{display:none}
+/* Vidéo qui ne démarre pas sur ce téléphone : gros bouton lecture qui ouvre TikTok */
+.stalled .phone-hit::before{content:'';position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%23111'/%3E%3C/svg%3E") 55% 50%/26px no-repeat;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:soundHint 2.4s ease-in-out infinite}
+.stalled .phone-hit::after{content:'Lire sur TikTok';position:absolute;left:0;right:0;top:calc(50% + 40px);text-align:center;color:#fff;font-size:12px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.stalled .phone-sound,.stalled .phone-open{display:none}
 @keyframes soundHint{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
 
 .fact{transition:transform .4s var(--spring),box-shadow .4s var(--ease),background .4s var(--ease)}
@@ -1286,8 +1290,9 @@ function showTab(t){
   var params='?music_info=0&description=0&rel=0&loop=1&autoplay=1&muted=1&controls=0&progress_bar=0&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&native_context_menu=0&closed_caption=0';
   var icoOff='<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
   var icoOn='<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
+  var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var st=phones.map(function(p){
-    var o={p:p,f:null,ready:false,vis:0,want:null,sound:false};
+    var o={p:p,f:null,ready:false,vis:0,want:null,sound:false,playing:false,tries:[]};
     var screen=p.querySelector('.phone-screen');
     var url=p.querySelector('.phone-ph').href;
     var hit=document.createElement('a');
@@ -1298,7 +1303,12 @@ function showTab(t){
     btn.type='button';btn.className='phone-sound';
     btn.setAttribute('aria-label','Activer le son');btn.setAttribute('aria-pressed','false');
     btn.innerHTML=icoOff+icoOn;
-    btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setSound(o,!o.sound);});
+    // iPhone/iPad : Apple n'autorise pas le son d'une vidéo intégrée depuis un bouton de la page.
+    // Le bouton ouvre donc la vidéo dans TikTok, avec le son.
+    if(IOS){btn.setAttribute('aria-label','Écouter sur TikTok');}
+    btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+      if(IOS){window.open(url,'_blank','noopener');return;}
+      setSound(o,!o.sound);});
     screen.appendChild(hit);screen.appendChild(btn);
     o.btn=btn;
     return o;
@@ -1336,12 +1346,22 @@ function showTab(t){
   }
   window.addEventListener('resize',function(){st.forEach(fitPlayer);});
   // Joue les vidéos bien visibles, met en pause les autres
+  function clearTries(o){o.tries.forEach(clearTimeout);o.tries=[];}
+  // Lecture muette : on coupe le son d'abord, puis on relance « play » plusieurs fois
+  // tant que le lecteur ne confirme pas (le téléphone refuse un play arrivé trop tôt).
+  function start(o){
+    clearTries(o);
+    send(o,'mute');
+    [150,900,2200,4000].forEach(function(t){o.tries.push(setTimeout(function(){if(o.want&&!o.playing){if(!o.sound)send(o,'mute');send(o,'play');}},t));});
+    // Toujours rien après 6 s (mode économie d'énergie, lecteur bloqué…) : bouton « Lire sur TikTok »
+    o.tries.push(setTimeout(function(){if(o.want&&!o.playing)o.p.classList.add('stalled');},6000));
+  }
   function sync(o){
     var want=o.vis>=0.5;
     if(!want&&o.sound)setSound(o,false);
     if(!o.ready||want===o.want)return;
     o.want=want;
-    send(o,want?'play':'pause');
+    if(want)start(o);else{clearTries(o);send(o,'pause');}
   }
   window.addEventListener('message',function(e){
     if(e.origin!=='https://www.tiktok.com')return;
@@ -1351,10 +1371,11 @@ function showTab(t){
     var o=st.filter(function(x){return x.f&&x.f.contentWindow===e.source;})[0];
     if(!o)return;
     if(d.type==='onPlayerReady'){o.ready=true;o.want=null;send(o,o.sound?'unMute':'mute');sync(o);}
+    if(d.type==='onStateChange'){o.playing=d.value===1;if(o.playing){o.p.classList.remove('stalled');}}
     // Fin de la vidéo : on la relance (lecture en boucle)
     if(d.type==='onStateChange'&&d.value===0&&o.want){send(o,'seekTo',0);send(o,'play');}
     // Vidéo refusée par TikTok : on retire le lecteur, le téléphone renvoie vers TikTok
-    if(d.type==='onPlayerError'){o.ready=false;o.f.style.display='none';o.p.classList.add('no-player');}
+    if(d.type==='onPlayerError'||d.type==='onError'&&!o.ready){clearTries(o);o.ready=false;o.f.style.display='none';o.p.classList.add('no-player');}
   });
   if(!('IntersectionObserver' in window)){st.forEach(load);return;}
   var near=new IntersectionObserver(function(entries){
