@@ -777,6 +777,8 @@ html.offre-finie .xmas-off{display:none}
   .xmas-tag{font-size:8.5px;padding:5px 9px;bottom:16px}
   .xmas-cta{margin-top:18px;justify-content:center}.xmas-cta .btn-wa{width:100%;justify-content:center}.xmas-note{width:100%;text-align:center;font-size:11px}
 }
+/* Téléphones / tablettes (Safari iOS) : pas de grands calques animés, sinon la page se fige ou se recharge */
+@media(hover:none),(max-width:880px){.sec::before,.sec-soft::before{animation:none;will-change:auto}.tl{animation:none;opacity:.85}.tt-star{filter:none;animation:none}.tt-halo{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.stag>*{opacity:1;transform:none}.hero-track{transform:translateX(-50%)}.menu-links a,.menu-wa,.menu-foot{opacity:1;transform:none}}
 </style>
 </head>
@@ -1365,14 +1367,14 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   if(!c||!c.getContext||window.matchMedia('(prefers-reduced-motion: reduce)').matches){if(c)c.remove();return;}
   var x=c.getContext('2d'),fetes=document.documentElement.classList.contains('fetes'),W,H,dpr,P=[],last=0,run=true;
   var gold=['212,175,55','232,199,102','201,162,39'],teal=['30,157,139','91,214,194'];
-  function size(){dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
+  function size(){dpr=Math.min(window.devicePixelRatio||1,innerWidth<640?1.5:2);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
   function make(top){
     var star=fetes&&Math.random()<.22,col=(fetes||Math.random()<.5)?gold[Math.floor(Math.random()*3)]:teal[Math.floor(Math.random()*2)];
     return {x:Math.random()*W,y:top?-10:Math.random()*H,r:star?2.6+Math.random()*2.4:.8+Math.random()*(fetes?2:1.6),
       v:(fetes?22:12)+Math.random()*(fetes?36:20),sw:Math.random()*Math.PI*2,sa:6+Math.random()*16,ss:.4+Math.random()*.8,
       a:fetes?.55+Math.random()*.4:.25+Math.random()*.35,star:star,rot:Math.random()*6,tw:Math.random()*6,c:col};
   }
-  function init(){size();var n=Math.round((W<640?(fetes?26:16):(fetes?55:32)));P=[];for(var i=0;i<n;i++)P.push(make(false));}
+  function init(){size();var n=Math.round((W<640?(fetes?20:14):(fetes?55:32)));P=[];for(var i=0;i<n;i++)P.push(make(false));}
   function drawStar(p,al){x.save();x.translate(p.px,p.y);x.rotate(p.rot);x.fillStyle='rgba('+p.c+','+al+')';x.beginPath();
     for(var k=0;k<8;k++){var rr=k%2?p.r*.32:p.r*1.6,an=k*Math.PI/4;x.lineTo(Math.cos(an)*rr,Math.sin(an)*rr);}x.closePath();x.fill();x.restore();}
   function frame(t){
@@ -1389,7 +1391,7 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
     requestAnimationFrame(frame);
   }
   init();requestAnimationFrame(frame);
-  addEventListener('resize',function(){var n=P.length;size();});
+  addEventListener('resize',function(){if(innerWidth===W&&Math.abs(innerHeight-H)<160)return;size();});
   document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run){last=0;requestAnimationFrame(frame);}});
 })();
 
@@ -1560,8 +1562,19 @@ function showTab(t){
     if(d.type==='onPlayerError'||d.type==='onError'&&!o.ready){clearTries(o);o.ready=false;o.f.style.display='none';o.p.classList.add('no-player');}
   });
   if(!('IntersectionObserver' in window)){st.forEach(load);return;}
+  // Sur téléphone, un lecteur TikTok qui s'éloigne de l'écran est retiré (mémoire limitée de Safari iOS)
+  var LIGHT=IOS||window.matchMedia('(max-width:880px)').matches;
+  function unload(o){
+    if(!o.f)return;
+    clearTries(o);
+    if(o.sound)setSound(o,false);
+    o.f.remove();o.f=null;o.ready=false;o.playing=false;o.want=null;
+    o.p.classList.remove('stalled');
+  }
   var near=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){load(st[phones.indexOf(e.target)]);near.unobserve(e.target);} });
+    entries.forEach(function(e){ var o=st[phones.indexOf(e.target)];
+      if(e.isIntersecting){if(!o.p.classList.contains('no-player'))load(o);if(!LIGHT)near.unobserve(e.target);}
+      else if(LIGHT)unload(o); });
   },{rootMargin:'300px 150px'});
   var seen=new IntersectionObserver(function(entries){
     entries.forEach(function(e){ var o=st[phones.indexOf(e.target)];o.vis=e.isIntersecting?e.intersectionRatio:0;sync(o); });
