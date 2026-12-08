@@ -7,7 +7,7 @@
 <title>Move Agency | Agence de voyage Brazzaville – Maroc : AEVM &amp; appartements Casablanca</title>
 
 <!-- SEO Meta -->
-<meta name="description" content="Move Agency, Brazzaville : AEVM Maroc, appartements meublés à Casablanca, accueil à l'aéroport et billets d'avion. Devis gratuit en 24h.">
+<meta name="description" content="Move Agency, agence de voyage à Brazzaville : AEVM Maroc, accueil à l'aéroport et appartements meublés en courte durée à Casablanca (studio, 2 ou 3 chambres). Devis gratuit en 24h.">
 <meta name="keywords" content="
   AEVM voyage au Maroc, AEVM Maroc Congo, AEVM Brazzaville Maroc,
   voyage au Maroc AEVM, obtenir AEVM Maroc, AEVM Congo Brazzaville,
@@ -17,7 +17,7 @@
   billet avion Brazzaville Casablanca, vol Brazzaville Casablanca,
   hébergement Casablanca, appartement Casablanca, logement Maroc,
   location appartement meublé Casablanca, appartement à louer Casablanca,
-  location journalière Casablanca, appartement Maarif, appartement CFC, appartement Bourgogne,
+  location courte durée Casablanca, studio meublé Casablanca, appartement 2 chambres Casablanca, appartement 3 chambres Casablanca, appartement Maarif, appartement CFC, appartement Bourgogne,
   séjour Maroc depuis Congo, vacances Maroc Brazzaville, voyage organisé Maroc,
   accueil aéroport Casablanca, transfert aéroport Casablanca,
   voyage entreprise Casablanca, groupe entreprise Maroc,
@@ -148,7 +148,7 @@
       "name": "Puis-je louer un appartement à Casablanca sans passer par le pack AEVM ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oui, la location journalière d'appartements meublés à Casablanca est ouverte à tous (résidents au Maroc comme voyageurs étrangers), indépendamment du pack AEVM, idéale pour un séjour court, un déplacement professionnel ou un week-end."
+        "text": "Oui, la location courte durée d'appartements meublés à Casablanca (studio, 2 chambres ou 3 chambres) est ouverte à tous (résidents au Maroc comme voyageurs étrangers), indépendamment du pack AEVM, idéale pour un séjour court, un déplacement professionnel ou un week-end."
       }
     }
   ]
@@ -177,7 +177,7 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --r-xl:30px;--r-l:24px;--r-m:18px;--r-s:13px;--r-pill:100px;
   --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
-  --ribbon-h:36px;--tabbar-h:64px;
+  --ribbon-h:36px;--teal-light:#5BD6C2;
   --shadow-s:0 2px 14px rgba(18,18,20,.06);
   --shadow-m:0 10px 40px rgba(18,18,20,.10);
   --shadow-l:0 24px 70px rgba(18,18,20,.16);
@@ -200,9 +200,9 @@ body{font-family:Outfit,-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-s
 .hide-scrollbar::-webkit-scrollbar{display:none}
 .wrap{max-width:1160px;margin:0 auto;padding:0 44px}
 section[id]:not(#top){scroll-margin-top:40px}
-.sec{padding:100px 0;background:var(--bg);transition:background .4s var(--ease)}
-.sec-soft{padding:100px 0;background:var(--bg-soft);transition:background .4s var(--ease)}
-.head{text-align:center;max-width:620px;margin:0 auto 40px}
+.sec{padding:72px 0;background:var(--bg);transition:background .4s var(--ease)}
+.sec-soft{padding:72px 0;background:var(--bg-soft);transition:background .4s var(--ease)}
+.head{text-align:center;max-width:620px;margin:0 auto 30px}
 .head p{font-size:15px;font-weight:300;color:var(--ink-70);line-height:1.8;margin-top:16px}
 .eye{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
 .eye::before{content:'';display:block;width:18px;height:1px;background:var(--teal)}
@@ -223,7 +223,7 @@ h2.disp em{font-style:italic;color:var(--teal)}
 .btn-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 22px}
 
 /* ============ Ruban partenaire ============ */
-.partner-ribbon{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--ribbon-h);overflow:hidden;background:linear-gradient(90deg,#0a0a0a,#171106,#0a0a0a);border-bottom:1px solid rgba(212,175,55,.35)}
+.partner-ribbon{position:absolute;top:0;left:0;right:0;z-index:300;height:var(--ribbon-h);overflow:hidden;background:linear-gradient(90deg,#0a0a0a,#171106,#0a0a0a);border-bottom:1px solid rgba(212,175,55,.35)}
 .partner-ribbon a{display:flex;height:100%;text-decoration:none}
 .pr-track{display:flex;align-items:center;height:100%;white-space:nowrap;animation:prScroll 26s linear infinite}
 .partner-ribbon:hover .pr-track{animation-play-state:paused}
@@ -234,7 +234,7 @@ h2.disp em{font-style:italic;color:var(--teal)}
 @media(max-width:880px){.pr-item{padding:0 18px;font-size:9.5px;letter-spacing:1.2px}}
 
 /* ============ Nav : pilule flottante en verre ============ */
-.nav-dock{position:fixed;top:calc(var(--ribbon-h) + 12px);left:0;right:0;z-index:200;display:flex;justify-content:center;padding:0 20px;pointer-events:none}
+.nav-dock{position:fixed;top:calc(var(--ribbon-h) + 12px);transition:top .35s var(--ease);left:0;right:0;z-index:200;display:flex;justify-content:center;padding:0 20px;pointer-events:none}
 .nav{pointer-events:auto;width:100%;max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px 10px 18px;border-radius:var(--r-pill);background:var(--glass);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--hairline);box-shadow:var(--shadow-m);transition:padding .35s var(--ease),background .4s var(--ease),box-shadow .35s var(--ease)}
 .nav.compact{padding:7px 10px 7px 16px;box-shadow:var(--shadow-s)}
 .nav-l{display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;text-decoration:none}
@@ -267,8 +267,8 @@ h2.disp em{font-style:italic;color:var(--teal)}
 @media(max-width:360px){.nav-brand{display:none}}
 
 /* Menu plein écran */
-.menu{position:fixed;inset:0;z-index:190;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--ribbon-h) + 96px) 24px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;clip-path:circle(0% at calc(100% - 46px) calc(var(--ribbon-h) + 38px));transition:clip-path .6s var(--ease),opacity .3s var(--ease),visibility 0s .6s}
-.menu-open .menu{opacity:1;visibility:visible;clip-path:circle(150% at calc(100% - 46px) calc(var(--ribbon-h) + 38px));transition:clip-path .7s var(--ease),opacity .2s var(--ease),visibility 0s}
+.menu{position:fixed;inset:0;z-index:190;background:var(--bg);display:flex;flex-direction:column;padding:110px 24px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;clip-path:circle(0% at calc(100% - 46px) 40px);transition:clip-path .6s var(--ease),opacity .3s var(--ease),visibility 0s .6s}
+.menu-open .menu{opacity:1;visibility:visible;clip-path:circle(150% at calc(100% - 46px) 40px);transition:clip-path .7s var(--ease),opacity .2s var(--ease),visibility 0s}
 .menu-k{font:500 10px var(--mono);letter-spacing:2.5px;text-transform:uppercase;color:var(--ink-45);margin-bottom:10px}
 .menu-links{display:flex;flex-direction:column}
 .menu-links a{display:flex;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid var(--hairline);text-decoration:none;color:var(--ink);font-family:'Playfair Display',serif;font-size:clamp(27px,8vw,38px);font-weight:300;line-height:1.1;opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .6s var(--ease),color .2s}
@@ -292,38 +292,81 @@ html.menu-open #wa-float,html.menu-open #to-top{opacity:0!important;pointer-even
 html.menu-open .nav{background:var(--bg);box-shadow:none}
 @media(min-width:981px){.menu{display:none}}
 
+.scrolled .nav-dock{top:12px}
 /* Barre de progression de lecture */
 .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--gold));z-index:310;pointer-events:none}
 
-/* ============ Hero : deux chemins clairs ============ */
-.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(124px + var(--ribbon-h)) 24px 72px;position:relative;overflow:hidden;background:var(--night)}
-@keyframes heroKen{0%{opacity:0;transform:scale(1.07)}8%{opacity:1;transform:scale(1.03)}88%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
+/* ============ Hero : carte d'embarquement ============ */
+.hero{min-height:94vh;display:flex;align-items:center;padding:calc(118px + var(--ribbon-h)) 0 80px;position:relative;overflow:hidden;background:var(--night)}
 .hero-slides{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroKen 30s ease infinite}
-.hero-slide:nth-child(1){background-image:url('/img/apt5a.jpg');animation-delay:0s}
-.hero-slide:nth-child(2){animation-delay:6s}
-.hero-slide:nth-child(3){animation-delay:12s}
-.hero-slide:nth-child(4){animation-delay:18s}
-.hero-slide:nth-child(5){animation-delay:24s}
-.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(170deg,rgba(8,12,20,.72) 0%,rgba(8,12,20,.48) 50%,rgba(8,12,20,.80) 100%)}
-.hero>*:not(.hero-slides):not(.hero-overlay){position:relative;z-index:2}
-.hero-eye{display:inline-flex;align-items:center;gap:12px;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:#fff;opacity:.85;margin-bottom:22px;animation:up .9s .15s var(--ease) both}
-.hero-eye::before,.hero-eye::after{content:'';display:block;width:22px;height:1px;background:currentColor;opacity:.5}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,8vw,92px);font-weight:300;line-height:1.02;letter-spacing:-2px;color:#fff;margin-bottom:20px;animation:up 1s .3s var(--ease) both}
-.hero h1 em{font-style:italic;color:var(--teal)}
-.hero-sub{font-size:clamp(14px,1.6vw,17px);font-weight:300;color:rgba(255,255,255,.78);max-width:470px;line-height:1.75;margin-bottom:36px;animation:up 1s .45s var(--ease) both}
-.hero-paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:660px;margin-bottom:30px;animation:up 1s .6s var(--ease) both}
-.path{display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px;border-radius:var(--r-l);background:rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;transition:transform .35s var(--spring),background .3s,border-color .3s}
-.path:hover{transform:translateY(-3px);background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4)}
-.path-ico{width:48px;height:48px;border-radius:15px;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 22px rgba(30,157,139,.4)}
-.path-ico svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.path-t{display:block;font-size:15.5px;font-weight:600;margin-bottom:3px}
-.path-s{display:block;font-size:12px;font-weight:300;color:rgba(255,255,255,.72)}
-.path-arr{margin-left:auto;font-size:18px;opacity:.7;transition:transform .3s var(--ease)}
-.path:hover .path-arr{transform:translateX(4px)}
-.hero-trust{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.75);animation:up 1s .75s var(--ease) both}
-.hero-trust svg{width:14px;height:14px;stroke:var(--teal);fill:none;stroke-width:2.4}
-@media(max-width:640px){.hero-paths{grid-template-columns:1fr}}
+.hero-track{display:flex;height:100%;width:max-content;animation:heroPan 110s linear infinite;will-change:transform}
+.hero-slide{flex-shrink:0;width:max(46vw,440px);height:100%;background-size:cover;background-position:center;background-color:#151820;border-right:2px solid rgba(7,10,17,.55)}
+.hero-slide:nth-child(6){background-image:url('/img/apt5a.jpg')}
+@keyframes heroPan{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(max-width:640px){.hero-slide{width:88vw}.hero-track{animation-duration:80s}}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(7,10,17,.9) 0%,rgba(7,10,17,.72) 48%,rgba(7,10,17,.45) 100%)}
+.hero-grid{position:relative;z-index:2;width:100%;max-width:1160px;margin:0 auto;padding:0 44px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero-eye{display:flex;align-items:center;gap:10px;font:500 10.5px Outfit,sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:20px;line-height:1.5;animation:up .9s .1s var(--ease) both}
+.hero-word{display:inline-block;color:var(--teal-light);font-weight:600;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.hero-word.out{opacity:0;transform:translateY(-8px)}
+.hero-eye i{width:7px;height:7px;border-radius:50%;background:#25D366;box-shadow:0 0 0 4px rgba(37,211,102,.2);flex-shrink:0;animation:livePulse 2s ease-in-out infinite}
+@keyframes livePulse{50%{box-shadow:0 0 0 7px rgba(37,211,102,0)}}
+.hero h1{font-family:'Playfair Display',serif;font-weight:300;color:#fff;margin-bottom:18px}
+.hero-title{display:block;font-size:clamp(36px,3.9vw,54px);line-height:1.04;letter-spacing:-1.5px;animation:up 1s .2s var(--ease) both}
+.hero-title em{font-style:italic;color:var(--teal-light)}
+.hero-sub{font-size:clamp(15px,1.5vw,17.5px);font-weight:300;color:rgba(255,255,255,.8);max-width:480px;line-height:1.65;margin-bottom:30px;animation:up 1s .32s var(--ease) both}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin-bottom:26px;animation:up 1s .44s var(--ease) both}
+.svc-i{display:flex;flex-direction:column;gap:3px;padding:16px 16px 15px;border-radius:var(--r-l);background:rgba(255,255,255,.09);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;transition:transform .35s var(--spring),background .3s,border-color .3s}
+.svc-i:hover{transform:translateY(-4px);background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34)}
+.svc-ico{width:36px;height:36px;border-radius:11px;background:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 6px 16px rgba(30,157,139,.4)}
+.svc-ico svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.svc-t{font-size:14px;font-weight:600;line-height:1.25}
+.svc-p{font-size:11.5px;color:rgba(255,255,255,.65)}
+.svc-p b{color:var(--gold-light);font-weight:600}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;animation:up 1s .56s var(--ease) both}
+.hero-trust{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:rgba(255,255,255,.72)}
+.hero-trust svg{width:14px;height:14px;stroke:var(--teal-light);fill:none;stroke-width:2.6;flex-shrink:0}
+
+/* Carte d'embarquement BZV → CMN */
+.pass-wrap{justify-self:center;width:100%;max-width:380px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45));animation:passIn 1.2s .5s var(--ease) both}
+@keyframes passIn{from{opacity:0;transform:translateY(40px) rotate(4deg)}to{opacity:1;transform:rotate(-2.5deg)}}
+.pass{--cut:208px;position:relative;background:#FBFAF6;color:#141416;border-radius:24px;overflow:hidden;animation:bob 7s 1.7s ease-in-out infinite;-webkit-mask:radial-gradient(circle 13px at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat}
+.pass-top{height:var(--cut);padding:22px 24px 0;background:linear-gradient(160deg,#fff 0%,#F3F1EA 100%)}
+.pass-head{display:flex;justify-content:space-between;align-items:center;font:600 9.5px var(--mono);letter-spacing:1.6px;text-transform:uppercase;color:#8a8a90}
+.pass-head span:first-child{display:flex;align-items:center;gap:8px;color:#141416}
+.pass-head img{width:22px;height:22px;border-radius:6px}
+.pass-route{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:6px;margin:22px 0 18px}
+.pass-route b{display:block;font:400 38px/1 'Playfair Display',serif;letter-spacing:-1px}
+.pass-route small{display:block;font-size:10.5px;color:#7a7a80;margin-top:6px}
+.pass-route>div:last-child{text-align:right}
+.pass-arc{position:relative;height:46px;margin-bottom:22px}
+.pass-arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pass-arc path{fill:none;stroke:#1E9D8B;stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round}
+.pass-plane{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;offset-path:path('M4 40 Q60 -14 116 40');offset-rotate:auto;animation:fly 4.5s 1.2s ease-in-out infinite}
+.pass-plane svg{width:20px;height:20px;fill:#1E9D8B;transform:rotate(45deg)}
+@keyframes fly{0%{offset-distance:0%;opacity:0}10%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.pass-meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px}
+.pass-meta small{display:block;font:500 8.5px var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:#9a9aa0;margin-bottom:4px}
+.pass-meta b{font-size:13px;font-weight:600}
+.pass-cut{height:0;margin:0 22px;border-top:2px dashed #D9D6CC}
+.pass-steps{list-style:none;padding:18px 24px 6px}
+.pass-steps li{display:flex;align-items:center;gap:13px;padding:9px 0}
+.pass-steps i{width:26px;height:26px;border-radius:50%;border:1.6px solid #D9D6CC;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.pass-steps i svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .5s .15s var(--ease)}
+.pass-steps b{display:block;font-size:13.5px;font-weight:600}
+.pass-steps small{display:block;font-size:11.5px;color:#7a7a80;margin-top:1px}
+.pass-steps li.ok i{background:#1E9D8B;border-color:#1E9D8B}
+.pass-steps li.ok i svg{stroke-dashoffset:0}
+.pass-steps em{margin-left:auto;font:600 9px var(--mono);letter-spacing:1px;text-transform:uppercase;color:#1E9D8B;opacity:0;transform:translateX(-6px);transition:opacity .4s .2s,transform .4s .2s var(--ease)}
+.pass-steps li.ok em{opacity:1;transform:none}
+.pass-code{height:46px;margin:10px 24px 22px;background:repeating-linear-gradient(90deg,#141416 0 2px,transparent 2px 4px,#141416 4px 5px,transparent 5px 8px,#141416 8px 11px,transparent 11px 12px);opacity:.85;border-radius:2px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:46px}.pass-wrap{max-width:360px}}
+@media(max-width:640px){
+  .hero-grid{padding:0 20px}
+  .svc{gap:8px}.svc-i{padding:12px 11px;border-radius:var(--r-m)}.svc-ico{width:32px;height:32px;margin-bottom:8px}.svc-t{font-size:12.5px}.svc-p{font-size:10.5px}
+  .hero-act .btn-wa{width:100%;justify-content:center}
+  .hero-eye{font-size:9.5px;letter-spacing:2px}
+}
 
 /* ============ AEVM ============ */
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:820px;margin:0 auto 36px}
@@ -344,9 +387,15 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 /* ============ Appartements ============ */
 .ptags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
 .ptag-pill{font-size:11px;font-weight:500;color:var(--teal);background:var(--teal-10);border:1px solid var(--teal-20);border-radius:var(--r-pill);padding:7px 14px}
-.gal-scroll{display:flex;gap:16px;overflow-x:auto;padding:4px 44px 14px;scroll-snap-type:x mandatory;scroll-padding-left:44px;margin-bottom:30px}
+.gal-scroll{display:flex;gap:16px;overflow-x:auto;padding:4px 44px 14px;scroll-snap-type:x mandatory;scroll-padding-left:44px;margin-bottom:24px}
 .gal-card{position:relative;flex-shrink:0;width:280px;height:350px;border-radius:var(--r-l);overflow:hidden;scroll-snap-align:start;box-shadow:var(--shadow-s);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
-.gal-card:first-child{margin-left:auto}.gal-card:last-child{margin-right:auto}
+.gal-track{display:flex;gap:16px;width:max-content;margin:0 auto}
+/* Défilement automatique de gauche à droite (activé par le script) */
+.gal-scroll.gal-anim{overflow:hidden;padding-left:0;padding-right:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gal-anim .gal-track{gap:0;margin:0;animation:galRight var(--gal-dur,70s) linear infinite}
+.gal-anim .gal-card{margin-right:16px;scroll-snap-align:none}
+.gal-anim:hover .gal-track,.gal-anim.paused .gal-track{animation-play-state:paused}
+@keyframes galRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .gal-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-m)}
 .gal-card img{width:100%;height:100%;object-fit:cover;display:block}
 .gal-cap{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#fff;background:rgba(10,10,14,.5);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);padding:8px 14px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.18)}
@@ -354,7 +403,7 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 @media(max-width:880px){.gal-card{width:220px;height:290px}.gal-scroll{padding:4px 20px 14px;scroll-padding-left:20px}}
 
 /* ============ Vidéos TikTok dans des téléphones ============ */
-.vids{display:flex;gap:30px;overflow-x:auto;padding:20px 44px 120px;margin-bottom:-36px;scroll-snap-type:x mandatory;scroll-padding:0 44px}
+.vids{display:flex;gap:30px;overflow-x:auto;padding:16px 44px 84px;margin-bottom:-30px;scroll-snap-type:x mandatory;scroll-padding:0 44px}
 .phone{position:relative;flex-shrink:0;width:244px;padding:8px;border-radius:48px;border:3px solid transparent;background:linear-gradient(#050506,#050506) padding-box,linear-gradient(145deg,#a7a9ae 0%,#5d6066 14%,#2b2d31 38%,#1d1e21 55%,#4a4c51 78%,#b4b6bb 100%) border-box;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 26px 44px rgba(18,18,20,.22),0 8px 18px rgba(18,18,20,.12);scroll-snap-align:center;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .phone:first-child{margin-left:auto}.phone:last-child{margin-right:auto}
 .phone::before{content:'';position:absolute;left:-6px;top:96px;width:3px;height:150px;border-radius:2px 0 0 2px;background:linear-gradient(to bottom,#55575c 0 26px,transparent 26px 44px,#55575c 44px 94px,transparent 94px 104px,#55575c 104px 150px)}
@@ -372,7 +421,7 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .phone-cap svg{width:12px;height:12px;fill:var(--gold)}
 [data-theme="dark"] .phone-cap{color:var(--gold-light)}
 @media(min-width:1100px){.phone:nth-child(even){transform:translateY(30px)}.phone:nth-child(even):hover{transform:translateY(22px)}}
-@media(max-width:880px){.vids{gap:20px;padding:14px 20px 86px;margin-bottom:0;scroll-padding:0 20px}.phone{width:228px;border-radius:46px}.phone-screen{border-radius:36px}}
+@media(max-width:880px){.vids{gap:20px;padding:10px 20px 64px;margin-bottom:0;scroll-padding:0 20px}.phone{width:228px;border-radius:46px}.phone-screen{border-radius:36px}}
 
 /* ============ Tarifs ============ */
 .tabs{display:inline-flex;gap:2px;background:var(--ink-08);border-radius:var(--r-pill);padding:4px;margin-bottom:36px}
@@ -417,6 +466,7 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .form-box h4{font-family:'Playfair Display',serif;font-size:21px;font-weight:300;color:var(--ink);margin-bottom:6px}
 .form-box > p{font-size:12.5px;font-weight:300;color:var(--ink-45);margin-bottom:22px;line-height:1.7}
 .field{margin-bottom:12px}
+.field-2{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
 .field label{display:block;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-45);margin-bottom:6px}
 .req{color:var(--teal);margin-left:2px}
 .inp{width:100%;background:var(--bg-soft);border:1.5px solid var(--hairline);border-radius:var(--r-s);padding:13px 15px;font-family:Outfit,sans-serif;font-size:13px;font-weight:300;color:var(--ink);outline:none;transition:border-color .2s;display:block}
@@ -431,44 +481,73 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .form-btn:hover{background:var(--teal);color:#fff;transform:translateY(-2px)}
 @media(max-width:880px){.phone-row{flex-direction:column}.prefix-sel{width:100%}}
 
+/* ============ Avis Google ============ */
+.rv-score{display:inline-flex;align-items:center;gap:10px;margin-top:18px;text-decoration:none;color:var(--ink);background:var(--bg-card);border:1px solid var(--hairline);border-radius:var(--r-pill);padding:9px 18px;box-shadow:var(--shadow-s)}
+.rv-score b{font:400 24px/1 'Playfair Display',serif}
+.rv-stars{color:#F5B300;letter-spacing:2px;font-size:15px}
+.rv-score small{font-size:12px;color:var(--ink-45)}
+.rv-list{display:flex;gap:16px;overflow-x:auto;padding:6px 44px 8px;scroll-snap-type:x mandatory;scroll-padding-left:44px}
+.rv{flex-shrink:0;width:320px;scroll-snap-align:start;background:var(--bg-card);border:1px solid var(--hairline);border-radius:var(--r-l);padding:24px 24px 22px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:14px}
+.rv-track{display:flex;gap:16px;width:max-content;margin:0 auto}
+/* Défilement automatique de droite à gauche (sens inverse des photos) */
+.rv-list.rv-anim{overflow:hidden;padding-left:0;padding-right:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rv-anim .rv-track{gap:0;margin:0;animation:rvLeft 55s linear infinite}
+.rv-anim .rv{margin-right:16px;scroll-snap-align:none}
+.rv-anim:hover .rv-track,.rv-anim.paused .rv-track{animation-play-state:paused}
+@keyframes rvLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rv-h{display:flex;align-items:center;gap:12px}
+.rv-h img,.rv-av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600}
+.rv-n{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.rv-w{display:block;font-size:11.5px;color:var(--ink-45)}
+.rv-w .rv-stars{font-size:12px;letter-spacing:1px}
+.rv-t{font-size:13.5px;font-weight:300;line-height:1.7;color:var(--ink-70);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:880px){.rv-list{padding:6px 20px 20px;scroll-padding-left:20px}.rv{width:min(300px,82vw)}}
+
+
 /* ============ Contact ============ */
-.contact{background:linear-gradient(180deg,var(--navy) 0%,var(--night) 100%);padding:96px 0 64px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.contact{padding:76px 0 44px;text-align:center}
+.contact-in{display:flex;flex-direction:column;align-items:center}
+.contact-in p{font-size:15px;font-weight:300;color:rgba(255,255,255,.65);margin:0 0 30px}
+.contact-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:22px;font-size:13px;color:rgba(255,255,255,.4)}
+.contact-alt a{color:rgba(255,255,255,.7);text-decoration:none}
+.contact-alt a:hover{color:#fff}
 .contact h2{font-family:'Playfair Display',serif;font-size:clamp(34px,4.5vw,54px);font-weight:300;color:#fff;line-height:1.15;margin-bottom:18px}
-.contact h2 em{color:var(--teal)}
-.contact-grid > div > p{font-size:15px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:34px}
+.contact h2 em{color:var(--teal-light)}
 .btn-wa{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:#fff;font-size:13px;font-weight:700;letter-spacing:.4px;padding:17px 32px;border-radius:var(--r-pill);text-decoration:none;box-shadow:0 8px 32px rgba(37,211,102,.3);transition:transform .3s var(--spring)}
 .btn-wa:hover{transform:translateY(-2px) scale(1.02)}
-.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.promise{padding:22px 22px 20px;border-radius:var(--r-l);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
-.promise svg{width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.7;margin-bottom:12px}
-.promise h3{font-size:14px;font-weight:600;color:#fff;margin-bottom:5px}
-.promise p{font-size:12.5px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.6}
-@media(max-width:880px){.contact-grid{grid-template-columns:1fr;gap:40px}.contact{padding:72px 0 48px}}
-@media(max-width:420px){.promise-grid{grid-template-columns:1fr}}
-
-/* ============ Footer (carte à encoche) ============ */
-.site-foot{background:var(--night);padding:0 max(3vw,12px) max(3vw,12px)}
-.foot-dots{background:radial-gradient(circle,rgba(30,157,139,.75) 1.2px,transparent 1.6px) 0 50%/12px 12px repeat-x;max-width:520px;height:34px;margin:0 auto}
-.foot-card{position:relative;overflow:hidden;max-width:1560px;margin:0 auto;background:var(--foot-card);color:var(--ink);border-radius:24px;padding:clamp(72px,8vw,110px) clamp(22px,5vw,80px) 26px;transition:background .4s var(--ease)}
-.foot-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(560px,46%);height:46px;fill:var(--night)}
-.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px 48px;padding-bottom:44px;border-bottom:1px solid var(--hairline)}
-.foot-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
-.foot-brand img{width:52px;height:52px;border-radius:14px;object-fit:contain}
-.foot-brand span{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,34px);font-weight:400;letter-spacing:-.5px}
-.foot-top p{max-width:36ch;font-size:16px;font-weight:300;line-height:1.6;color:var(--ink-70)}
-.foot-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:36px 24px;padding:56px 0 72px}
-.foot-cols b{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-45);margin-bottom:14px}
-.foot-cols a{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;color:var(--ink);font-size:14px;text-decoration:none;margin-bottom:8px;background:linear-gradient(var(--teal),var(--teal)) no-repeat 0 100%/0 2px;transition:background-size .25s}
-.foot-cols a:hover{background-size:100% 2px}
-.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding-top:20px;border-top:1px solid var(--hairline);font:400 12px var(--mono);color:var(--ink-45)}
+@media(max-width:880px){.contact{padding:56px 0 34px}}
+/* ============ Fin de page : contact + footer en verre dépoli ============ */
+.end{position:relative;overflow:hidden;background:var(--night)}
+.end-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transform:scale(1.05)}
+.end::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(7,10,17,.88) 0%,rgba(7,10,17,.7) 45%,rgba(7,10,17,.92) 100%)}
+.end>.contact,.end>.site-foot{position:relative;z-index:2}
+.site-foot{padding:0 max(3vw,12px) max(2.4vw,12px)}
+.foot-glass{max-width:1160px;margin:0 auto;border-radius:24px;padding:24px 28px 16px;color:#fff;background:rgba(255,255,255,.07);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.foot-brand img{width:40px;height:40px;border-radius:11px;object-fit:contain;background:#fff}
+.foot-brand span{font-family:'Playfair Display',serif;font-size:22px;font-weight:400}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot-links a{color:rgba(255,255,255,.72);font-size:13.5px;text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:#fff}
+.foot-soc{display:flex;gap:8px}
+.foot-soc a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:background .25s,transform .3s var(--spring),border-color .25s}
+.foot-soc a:hover{background:var(--teal);border-color:var(--teal);transform:translateY(-3px)}
+.foot-soc svg{width:17px;height:17px}
+.foot-soc .fi{fill:#fff}.foot-soc .si{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding-top:14px;font:400 11.5px var(--mono);color:rgba(255,255,255,.5)}
 .foot-live{display:inline-flex;align-items:center;gap:8px}
+.foot-theme{display:inline-flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;font:400 11.5px var(--mono);color:rgba(255,255,255,.6)}
+.foot-theme .tog{background:rgba(255,255,255,.2)}
+.foot-theme .tog{display:block;margin:0;pointer-events:none}
 .foot-live i{width:7px;height:7px;border-radius:50%;background:#25D366;box-shadow:0 0 0 3px rgba(37,211,102,.18)}
-@media(max-width:700px){.foot-card{border-radius:18px}.foot-notch{width:60%;height:30px}.foot-bar{flex-direction:column;align-items:flex-start}}
+@media(max-width:700px){.foot-glass{padding:20px 18px 14px;border-radius:20px}.foot-row{flex-direction:column;align-items:flex-start;gap:16px}.foot-links{gap:8px 18px}.foot-bar{gap:10px 16px}.site-foot{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 
 /* ============ Flottants : WhatsApp, haut de page, bandeau ============ */
 #wa-float{position:fixed;bottom:24px;right:24px;z-index:9000;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 28px rgba(37,211,102,.4);transition:transform .3s var(--spring);animation:wa-pulse 2.6s ease infinite}
 #wa-float:hover{transform:scale(1.08)}
+#wa-float{opacity:0;pointer-events:none;translate:0 16px;transition:opacity .35s var(--ease),translate .45s var(--spring),transform .3s var(--spring)}
+#wa-float.show{opacity:1;pointer-events:auto;translate:0 0}
 @keyframes wa-pulse{0%,100%{box-shadow:0 10px 28px rgba(37,211,102,.4)}50%{box-shadow:0 10px 32px rgba(37,211,102,.55),0 0 0 9px rgba(37,211,102,.12)}}
 #to-top{position:fixed;right:29px;bottom:94px;z-index:8999;width:46px;height:46px;border-radius:50%;border:1px solid var(--hairline);background:var(--glass-strong);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-m);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .3s var(--ease),transform .4s var(--spring),background .25s,color .25s}
 #to-top.show{opacity:1;transform:none;pointer-events:auto}
@@ -478,20 +557,15 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
   #wa-float{bottom:calc(18px + env(safe-area-inset-bottom));right:16px;width:54px;height:54px}
   #to-top{right:20px;bottom:calc(84px + env(safe-area-inset-bottom));width:44px;height:44px}
 }
-/* Bulle d'appel près du bouton WhatsApp */
-.wa-tip{position:fixed;right:90px;bottom:34px;z-index:8998;background:var(--bg-card);color:var(--ink);font-size:12.5px;font-weight:500;padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:var(--shadow-m);border:1px solid var(--hairline);opacity:0;transform:translateX(10px) scale(.95);transform-origin:100% 100%;pointer-events:none;transition:opacity .4s var(--ease),transform .5s var(--spring)}
-.wa-tip.show{opacity:1;transform:none}
-.wa-tip b{color:#1DA851}
-@media(max-width:880px){.wa-tip{right:80px;bottom:calc(30px + env(safe-area-inset-bottom))}}
-
 .banner{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-140%);z-index:10000;display:flex;align-items:center;gap:12px;background:var(--glass-strong);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);color:var(--ink);padding:14px 20px;border-radius:var(--r-l);font-size:12.5px;font-weight:500;box-shadow:var(--shadow-l);border:1px solid var(--hairline);max-width:min(380px,calc(100vw - 32px));transition:transform .5s var(--spring)}
 .banner.show{transform:translateX(-50%) translateY(0)}
 .banner-check{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:700}
 
 @media(max-width:880px){
   .wrap{padding:0 20px}
-  .sec,.sec-soft{padding:68px 0}
-  .hero{min-height:auto;padding:calc(112px + var(--ribbon-h)) 20px 60px}
+  .sec,.sec-soft{padding:52px 0}
+  .head{margin-bottom:24px}
+  .hero{min-height:auto;padding:calc(104px + var(--ribbon-h)) 0 64px}
 }
 /* ============ Vie : apparitions en cascade, flottements, détails ============ */
 .stag>*{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s var(--ease),transform .8s var(--ease)}
@@ -521,20 +595,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 
 .fact{transition:transform .4s var(--spring),box-shadow .4s var(--ease),background .4s var(--ease)}
 .fact:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
-.hero-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;width:24px;height:38px;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;animation:up 1s 1.1s var(--ease) both}
-.hero-cue::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}80%,100%{opacity:0;transform:translateY(12px)}}
-.hero-eye>span{display:block}
-.hero h1 .hero-eye{display:flex;justify-content:center;font-family:Outfit,sans-serif;line-height:1.5}
-.hero-title{display:block}
-@media(max-width:640px){.hero-eye::before,.hero-eye::after{display:none}.hero-eye{letter-spacing:2.2px}}
-.hero-word{display:inline-block;color:var(--teal);font-weight:600;min-width:1ch;transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.hero-word.out{opacity:0;transform:translateY(-8px)}
-.path-ico{animation:icoPulse 3.2s ease-in-out infinite}
-.path:nth-child(2) .path-ico{animation-delay:1.6s}
-@keyframes icoPulse{0%,100%{box-shadow:0 8px 22px rgba(30,157,139,.4)}50%{box-shadow:0 8px 22px rgba(30,157,139,.4),0 0 0 8px rgba(30,157,139,.18)}}
-@media(max-width:880px){.hero-cue{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.stag>*{opacity:1;transform:none}.hero-slide:nth-child(1){opacity:1}.menu-links a,.menu-wa,.menu-foot{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.stag>*{opacity:1;transform:none}.hero-track{transform:translateX(-50%)}.menu-links a,.menu-wa,.menu-foot{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -565,12 +626,11 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
     <span class="nav-brand">Move Agency</span>
   </a>
   <div class="nav-r">
-    <a class="nav-a" href="#aevm">AEVM</a>
     <a class="nav-a" href="#location">Appartements</a>
+    <a class="nav-a" href="#aevm">AEVM</a>
     <a class="nav-a" href="#videos">Vidéos</a>
     <a class="nav-a" href="#packs">Tarifs</a>
     <a class="nav-a" href="#contact">Contact</a>
-    <button class="tog" data-theme-toggle aria-label="Mode jour/nuit"></button>
     <a href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20veux%20r%C3%A9server." class="nav-cta shine" target="_blank" rel="noopener">Réserver</a>
     <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
   </div>
@@ -582,11 +642,11 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 <div class="menu" id="menu" aria-hidden="true">
   <p class="menu-k">Menu</p>
   <nav class="menu-links" aria-label="Menu principal">
-    <a href="#aevm"><i>01</i>Voyager<small>Dossier AEVM, accueil aéroport</small></a>
-    <a href="#location"><i>02</i>Appartements<small>Casablanca, à la journée</small></a>
+    <a href="#location"><i>01</i>Appartements<small>Courte durée à Casablanca</small></a>
+    <a href="#aevm"><i>02</i>AEVM<small>Dossier pour le Maroc</small></a>
     <a href="#videos"><i>03</i>Vidéos<small>Nos séjours en images</small></a>
     <a href="#packs"><i>04</i>Tarifs<small>Particuliers &amp; entreprises</small></a>
-    <a href="#contact"><i>05</i>Contact<small>Réponse sous 24h</small></a>
+    <a href="#contact"><i>05</i>Contact<small>WhatsApp, téléphone, e-mail</small></a>
   </nav>
   <a class="menu-wa shine" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20veux%20r%C3%A9server." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/></svg><span>Réserver sur WhatsApp</span></a>
   <div class="menu-foot">
@@ -599,84 +659,71 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 </div>
 
 <section class="hero" id="top">
-  <div class="hero-slides">
-    <div class="hero-slide"></div>
-    <div class="hero-slide" data-bg="/img/apt2a.jpg"></div>
-    <div class="hero-slide" data-bg="/img/apt3b.jpg"></div>
-    <div class="hero-slide" data-bg="/img/apt4a.jpg"></div>
-    <div class="hero-slide" data-bg="/img/apt2b.jpg"></div>
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-track">
+      <div class="hero-slide" data-bg="/img/apt5a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt2a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt3b.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt4a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt2b.jpg"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide" data-bg="/img/apt2a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt3b.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt4a.jpg"></div>
+      <div class="hero-slide" data-bg="/img/apt2b.jpg"></div>
+    </div>
   </div>
   <div class="hero-overlay"></div>
 
-  <h1><span class="hero-eye"><span>Move Agency · <span class="hero-word" id="heroWord">appartements</span> au Maroc</span></span><span class="hero-title">Le Maroc,<br><em>sans effort.</em></span></h1>
-  <p class="hero-sub">Votre AEVM depuis le Congo et des appartements meublés à Casablanca. Choisissez, on s'occupe du reste.</p>
-  <div class="hero-paths">
-    <a class="path" href="#aevm">
-      <span class="path-ico"><svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
-      <span><span class="path-t">Voyager au Maroc</span><span class="path-s">AEVM, accueil aéroport, accompagnement</span></span>
-      <span class="path-arr" aria-hidden="true">&rarr;</span>
-    </a>
-    <a class="path" href="#location">
-      <span class="path-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg></span>
-      <span><span class="path-t">Louer un appartement</span><span class="path-s">Casablanca, à la journée, ouvert à tous</span></span>
-      <span class="path-arr" aria-hidden="true">&rarr;</span>
-    </a>
-  </div>
-  <div class="hero-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>100&nbsp;% des dossiers AEVM validés &nbsp;&middot;&nbsp; Réponse sous 24h</div>
-  <a class="hero-cue" href="#aevm" aria-label="Défiler vers le contenu"></a>
-</section>
-
-<section class="sec" id="aevm">
-  <div class="wrap">
-    <div class="head rev">
-      <span class="eye">Voyager au Maroc</span>
-      <h2 class="disp">Votre <em>AEVM,</em><br>sans paperasse.</h2>
-      <p>L'Autorisation Électronique de Voyage au Maroc est obligatoire pour les Congolais&nbsp;: sans elle, pas d'embarquement. On gère tout votre dossier.</p>
-    </div>
-    <div class="facts stag">
-      <div class="fact"><div class="fact-n"><span data-count="100">100</span>&nbsp;%</div><div class="fact-l">dossiers validés</div></div>
-      <div class="fact"><div class="fact-n">5–10&nbsp;j</div><div class="fact-l">ouvrables de traitement</div></div>
-      <div class="fact"><div class="fact-n"><span data-count="800">800</span>&nbsp;DH</div><div class="fact-l">à partir de, par dossier</div></div>
-    </div>
-    <div class="btn-row rev d2">
-      <a class="btn-s shine" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20souhaite%20lancer%20mon%20dossier%20AEVM." target="_blank" rel="noopener" onclick="showBanner()">Lancer mon dossier AEVM &rarr;</a>
-      <button class="btn-line" id="docsBtn" onclick="toggleDocs()" aria-expanded="false" aria-controls="aevm-docs">Voir les documents requis &darr;</button>
-    </div>
-    <div class="docs" id="aevm-docs">
-      <div class="glist">
-        <div class="glist-h"><span>Cas tourisme</span><h3>Documents requis</h3></div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Passeport valide</div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Photo d'identité</div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Attestation d'hébergement, réservation d'hôtel ou invitation</div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Carte de séjour de la personne qui invite</div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Relevé bancaire de la personne qui invite, garantissant 70&nbsp;&euro;/jour</div>
+  <div class="hero-grid">
+    <div>
+      <h1><span class="hero-eye"><i aria-hidden="true"></i><span>Move Agency · <span class="hero-word" id="heroWord">accueil aéroport</span> au Maroc</span></span><span class="hero-title">Votre séjour au&nbsp;Maroc,<br><em>on s'occupe de tout.</em></span></h1>
+      <p class="hero-sub">Logement, accueil, formalités&nbsp;: une seule équipe, sur place à Casablanca.</p>
+      <div class="svc">
+        <a class="svc-i" href="#location"><span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 4l9 6.5M5 9.5V20h14V9.5M10 20v-5h4v5"/></svg></span><span class="svc-t">Appartements</span><span class="svc-p">studio à 3 ch.</span></a>
+        <a class="svc-i" href="#packs"><span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M5 17h14M6 17l1.5-5.5A2 2 0 019.4 10h5.2a2 2 0 011.9 1.5L18 17M7 17v2.5M17 17v2.5"/></svg></span><span class="svc-t">Accueil aéroport</span><span class="svc-p"><b>400 DH</b></span></a>
+        <a class="svc-i" href="#aevm"><span class="svc-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg></span><span class="svc-t">AEVM</span><span class="svc-p">dès <b>800 DH</b></span></a>
       </div>
-      <div class="glist">
-        <div class="glist-h"><span>Cas scolaire</span><h3>Documents requis</h3></div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Passeport valide</div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Attestation d'inscription homologuée</div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Prise en charge parentale (si l'étudiant est financé par ses parents)</div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Attestation d'hébergement ou invitation</div>
-        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Relevé bancaire</div>
+      <div class="hero-act">
+        <a class="btn-wa shine" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20pr%C3%A9pare%20un%20s%C3%A9jour%20au%20Maroc." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/></svg>Préparer mon séjour</a>
+        <span class="hero-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Réponse sous 24h, 7j/7</span>
+      </div>
+    </div>
+
+    <div class="pass-wrap">
+      <div class="pass" id="pass" role="img" aria-label="Votre arrivée à Casablanca avec Move Agency : accueil à l'aéroport, appartement prêt, AEVM si besoin.">
+        <div class="pass-top">
+          <div class="pass-head"><span><img src="/logo-nav.jpg" alt="" width="22" height="22">Move Agency</span><span>Embarquement</span></div>
+          <div class="pass-route">
+            <div><b>VOUS</b><small>D'où que vous veniez</small></div>
+            <div class="pass-arc"><svg viewBox="0 0 120 46" preserveAspectRatio="none"><path d="M4 40 Q60 -14 116 40"/></svg><span class="pass-plane"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span></div>
+            <div><b>CMN</b><small>Casablanca</small></div>
+          </div>
+          <div class="pass-meta"><div><small>Vol</small><b>MA242</b></div><div><small>Classe</small><b>Sans stress</b></div><div><small>Porte</small><b>WhatsApp</b></div></div>
+        </div>
+        <div class="pass-cut"></div>
+        <ul class="pass-steps">
+          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Accueil à l'aéroport</b><small>Quelqu'un vous attend</small></span><em>OK</em></li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Appartement</b><small>Prêt à votre arrivée</small></span><em>OK</em></li>
+          <li><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>AEVM</b><small>Si besoin, on s'en charge</small></span><em>OK</em></li>
+        </ul>
+        <div class="pass-code"></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec-soft" id="location">
+<section class="sec" id="location">
   <div class="wrap">
     <div class="head rev">
-      <span class="eye">Louer à Casablanca</span>
+      <span class="eye">Courte durée · Casablanca</span>
       <h2 class="disp">Appartements<br><em>haut standing</em></h2>
-      <p>Meublés et tout équipés, à louer à la journée. Ouvert à tous, avec ou sans voyage organisé.</p>
-      <div class="ptags">
-        <span class="ptag-pill">Maarif · CFC · Bourgogne</span>
-        <span class="ptag-pill">Transfert aéroport inclus</span>
-        <span class="ptag-pill">Guide sur demande</span>
-      </div>
+      <p>Tout équipés, à Maarif, au CFC et à Bourgogne. Ouverts à tous, avec ou sans voyage organisé.</p>
+      <div class="ptags"><span class="ptag-pill">Studio</span><span class="ptag-pill">2 chambres</span><span class="ptag-pill">3 chambres</span></div>
     </div>
   </div>
   <div class="gal-scroll hide-scrollbar stag" id="apt-gallery">
+   <div class="gal-track">
     <div class="gal-card"><img src="/img/apt5a.jpg" alt="Appartement à Maarif, salon lumineux" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
     <div class="gal-card"><img src="/img/apt2a.jpg" alt="Appartement au CFC, salon moderne" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
     <div class="gal-card"><img src="/img/apt3b.jpg" alt="Appartement à Bourgogne, pièce à vivre" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
@@ -687,9 +734,47 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
     <div class="gal-card"><img src="/img/apt4b.jpg" alt="Appartement au CFC, tout confort" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>CFC</span></div>
     <div class="gal-card"><img src="/img/apt5b.jpg" alt="Appartement à Bourgogne, cuisine équipée" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bourgogne</span></div>
     <div class="gal-card"><img src="/img/apt1b.jpg" alt="Appartement à Maarif, entrée" loading="lazy" width="280" height="350"><span class="gal-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Maarif</span></div>
+   </div>
   </div>
   <div class="btn-row rev">
-    <a href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20location%20journali%C3%A8re%20d%27un%20appartement%20%C3%A0%20Casablanca.%20Pouvez-vous%20me%20donner%20les%20tarifs%20et%20disponibilit%C3%A9s%20%3F" target="_blank" rel="noopener" onclick="showBanner()" class="btn-s btn-dark">Demander les disponibilités &rarr;</a>
+    <a href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20la%20location%20courte%20dur%C3%A9e%20d%27un%20appartement%20(studio%2C%202%20ou%203%20chambres)%20%C3%A0%20Casablanca.%20Pouvez-vous%20me%20donner%20les%20tarifs%20et%20disponibilit%C3%A9s%20%3F" target="_blank" rel="noopener" onclick="showBanner()" class="btn-s btn-dark">Demander les disponibilités &rarr;</a>
+  </div>
+</section>
+
+<section class="sec-soft" id="aevm">
+  <div class="wrap">
+    <div class="head rev">
+      <span class="eye">Brazzaville → Casablanca</span>
+      <h2 class="disp">Votre <em>AEVM,</em><br>sans paperasse.</h2>
+      <p>Obligatoire pour les voyageurs congolais. On monte le dossier et on le suit jusqu'au bout.</p>
+    </div>
+    <div class="facts stag">
+      <div class="fact"><div class="fact-n"><span data-count="100">100</span>&nbsp;%</div><div class="fact-l">dossiers validés</div></div>
+      <div class="fact"><div class="fact-n">5–10&nbsp;j</div><div class="fact-l">ouvrables de traitement</div></div>
+      <div class="fact"><div class="fact-n"><span data-count="800">800</span>&nbsp;DH</div><div class="fact-l">à partir de, par dossier</div></div>
+    </div>
+    <div class="btn-row rev d2">
+      <a class="btn-s" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20souhaite%20lancer%20mon%20dossier%20AEVM." target="_blank" rel="noopener" onclick="showBanner()">Lancer mon dossier AEVM &rarr;</a>
+      <button class="btn-line" id="docsBtn" onclick="toggleDocs()" aria-expanded="false" aria-controls="aevm-docs">Voir les documents requis &darr;</button>
+    </div>
+    <div class="docs" id="aevm-docs">
+      <div class="glist">
+        <div class="glist-h"><h3>Séjour touristique</h3></div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Passeport valide</div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Photo d'identité</div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Attestation d'hébergement, réservation d'hôtel ou invitation</div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Carte de séjour de la personne qui invite</div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Relevé bancaire de la personne qui invite, garantissant 70&nbsp;&euro;/jour</div>
+      </div>
+      <div class="glist">
+        <div class="glist-h"><h3>Études</h3></div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Passeport valide</div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Attestation d'inscription homologuée</div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Prise en charge parentale (si l'étudiant est financé par ses parents)</div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Attestation d'hébergement ou invitation</div>
+        <div class="grow"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Relevé bancaire</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -697,7 +782,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   <div class="wrap">
     <div class="head rev">
       <span class="eye">Sur TikTok</span>
-      <h2 class="disp">Move Agency <em>en vidéo</em></h2>
+      <h2 class="disp">Nos séjours, <em>en vrai.</em></h2>
     </div>
   </div>
   <div class="vids hide-scrollbar stag">
@@ -732,7 +817,7 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   <div class="wrap">
     <div class="head rev" style="margin-bottom:28px">
       <span class="eye">Tarifs</span>
-      <h2 class="disp">Une formule pour<br>chaque <em>voyageur.</em></h2>
+      <h2 class="disp">Des prix <em>clairs.</em></h2>
     </div>
     <div class="rev d1" style="display:flex;justify-content:center;">
       <div class="tabs" role="tablist">
@@ -744,40 +829,39 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
     <div class="pack-panel active" id="panel-part">
       <div class="packs-scroll hide-scrollbar stag">
         <div class="pack">
-          <span class="pack-tag">Pack Essentiel</span>
-          <div class="pack-name">AEVM seul</div>
-          <div class="pack-desc">Vous gérez votre séjour, on s'occupe de vos papiers d'entrée.</div>
+          <span class="pack-tag">AEVM seul</span>
+          <div class="pack-name">Essentiel</div>
+          <div class="pack-desc">Pour qui organise déjà son séjour.</div>
           <div class="price-b"><span class="price-a">800</span><span class="price-u">DH</span></div>
           <ul class="pack-items">
-            <li>Dossier AEVM complet de A à Z</li>
-            <li>Suivi &amp; relance jusqu'à validation</li>
-            <li>Support WhatsApp dédié</li>
+            <li>Dossier AEVM monté de A à Z</li>
+            <li>Suivi jusqu'à validation</li>
+            <li>Un conseiller sur WhatsApp</li>
           </ul>
           <a href="https://wa.me/+212755861462?text=Bonjour%20Move%20Agency%2C%0A%0AJe%20souhaite%20réserver%20le%20Pack%20Essentiel%20%E2%80%94%20AEVM%20seul%20(800%20DH).%0A%0AMerci%20de%20me%20recontacter%20pour%20la%20suite%20de%20la%20procedure." class="pack-lnk" target="_blank" rel="noopener" onclick="showBanner()">Réserver &#8594;</a>
         </div>
         <div class="pack star">
           <span class="pack-tag">Le plus choisi</span>
           <div class="pack-name">Confort</div>
-          <div class="pack-desc">AEVM, accueil à l'aéroport et accompagnement jusqu'à votre logement.</div>
+          <div class="pack-desc">Pour arriver sans stress.</div>
           <div class="price-b"><span class="price-a">3 000</span><span class="price-u">DH</span></div>
           <ul class="pack-items">
-            <li>Dossier AEVM complet</li>
-            <li>Accueil personnalisé à l'aéroport</li>
-            <li>Accompagnement jusqu'à votre hébergement</li>
-            <li>Support WhatsApp 24/7</li>
+            <li>Tout le pack Essentiel</li>
+            <li>Accueil à l'aéroport</li>
+            <li>Accompagnement jusqu'au logement</li>
+            <li>Assistance 24/7</li>
           </ul>
           <a href="https://wa.me/+212755861462?text=Bonjour%20Move%20Agency%2C%0A%0AJe%20souhaite%20réserver%20le%20Pack%20Confort%20(3%20000%20DH).%0A%0ACe%20pack%20comprend%20%3A%20AEVM%20%2B%20accueil%20a%20l%27aéroport%20CMN%20%2B%20accompagnement%20jusqu%27a%20mon%20hébergement.%0A%0AMerci%20de%20me%20recontacter%20pour%20confirmer%20mes%20dates." class="pack-lnk" target="_blank" rel="noopener" onclick="showBanner()">Réserver &#8594;</a>
         </div>
         <div class="pack">
-          <span class="pack-tag">Pack Intégral</span>
+          <span class="pack-tag">Tout compris</span>
           <div class="pack-name">Premium</div>
-          <div class="pack-desc">L'expérience complète, avec guide personnel les 3 premiers jours.</div>
+          <div class="pack-desc">Pour découvrir la ville dès le premier jour.</div>
           <div class="price-b"><span class="price-a">4 800</span><span class="price-u">DH</span></div>
           <ul class="pack-items">
-            <li>Dossier AEVM complet</li>
-            <li>Accueil VIP à l'aéroport</li>
-            <li>Guide personnel 3 jours inclus</li>
-            <li>Support illimité 24/7</li>
+            <li>Tout le pack Confort</li>
+            <li>Accueil VIP</li>
+            <li>Guide personnel 3 jours</li>
           </ul>
           <a href="https://wa.me/+212755861462?text=Bonjour%20Move%20Agency%2C%0A%0AJe%20souhaite%20réserver%20le%20Pack%20Premium%20(4%20800%20DH).%0A%0ACe%20pack%20comprend%20%3A%20AEVM%20%2B%20accueil%20VIP%20a%20CMN%20%2B%20hébergement%20%2B%20guide%20personnel%203%20jours%20inclus.%0A%0AMerci%20de%20me%20recontacter%20pour%20confirmer%20mes%20dates%20et%20pr%C3%A9f%C3%A9rences." class="pack-lnk" target="_blank" rel="noopener" onclick="showBanner()">Réserver &#8594;</a>
         </div>
@@ -793,105 +877,115 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
     <div class="pack-panel" id="panel-pro">
       <div class="ent-grid">
         <div>
-          <h3>Vos équipes méritent<br>le <em>meilleur.</em></h3>
-          <p>Déplacements professionnels, séminaires et voyages d'équipes&nbsp;: devis officiel, facturation pro, zéro logistique pour vous.</p>
-          <div class="feat">AEVM collectifs&nbsp;: 3 à 30+ personnes</div>
-          <div class="feat">Hébergement et accueil aéroport du groupe</div>
-          <div class="feat">Devis officiel et facture professionnelle</div>
-          <div class="feat">Tarif dégressif, programme sur mesure</div>
+          <h3>Voyages d'équipe,<br><em>sans logistique.</em></h3>
+          <p>Séminaires, missions, délégations&nbsp;: AEVM, accueil et logement pour tout le groupe, facture pro incluse.</p>
+          <div class="feat">De 3 à 30+ personnes</div>
+          <div class="feat">Tarif dégressif selon la taille du groupe</div>
         </div>
         <div class="form-box">
-          <h4>Devis entreprise</h4>
-          <p>Champs <span class="req">*</span> obligatoires. La demande s'envoie directement sur WhatsApp.</p>
+          <h4>Votre devis en 3 champs</h4>
           <div class="field">
-            <label for="f-nom">Nom &amp; entreprise <span class="req">*</span></label>
-            <input class="inp" id="f-nom" type="text" placeholder="Ex : Jean Mbemba - Société XYZ">
-            <div class="err-msg" id="e-nom">Ce champ est obligatoire.</div>
+            <label for="f-nom">Entreprise <span class="req">*</span></label>
+            <input class="inp" id="f-nom" type="text" placeholder="Ex : Société XYZ" autocomplete="organization">
+            <div class="err-msg" id="e-nom">Indiquez le nom de l'entreprise.</div>
           </div>
-          <div class="field">
-            <label for="f-email">Adresse email <span class="req">*</span></label>
-            <input class="inp" id="f-email" type="email" placeholder="Ex : jean.mbemba@entreprise.com">
-            <div class="err-msg" id="e-email">Veuillez entrer une adresse email valide.</div>
-          </div>
-          <div class="field">
-            <label for="f-nb">Nombre de personnes <span class="req">*</span></label>
-            <input class="inp" id="f-nb" type="number" min="1" placeholder="Ex : 8">
-            <div class="err-msg" id="e-nb">Veuillez indiquer le nombre de personnes.</div>
-          </div>
-          <div class="field">
-            <label for="f-date">Date d'arrivée souhaitée <span class="req">*</span></label>
-            <input class="inp" id="f-date" type="date">
-            <div class="err-msg" id="e-date">Veuillez sélectionner une date.</div>
-          </div>
-          <div class="field">
-            <label for="f-duree">Durée du séjour</label>
-            <input class="inp" id="f-duree" type="text" placeholder="Ex : 5 jours">
-          </div>
-          <div class="field">
-            <label for="f-tel">Numéro WhatsApp <span class="req">*</span></label>
-            <div class="phone-row">
-              <select class="inp prefix-sel" id="f-indicatif" aria-label="Indicatif">
-                <option value="+242">+242 Congo</option>
-                <option value="+243">+243 RDC</option>
-                <option value="+237">+237 Cameroun</option>
-                <option value="+241">+241 Gabon</option>
-                <option value="+33">+33 France</option>
-                <option value="+212">+212 Maroc</option>
-              </select>
-              <input class="inp" id="f-tel" type="tel" placeholder="06 XXX XX XX" style="flex:1">
+          <div class="field-2">
+            <div class="field">
+              <label for="f-nb">Personnes <span class="req">*</span></label>
+              <input class="inp" id="f-nb" type="number" min="1" inputmode="numeric" placeholder="Ex : 8">
+              <div class="err-msg" id="e-nb">Nombre requis.</div>
             </div>
-            <div class="err-msg" id="e-tel">Numéro invalide, minimum 6 chiffres.</div>
+            <div class="field">
+              <label for="f-date">Arrivée <span class="req">*</span></label>
+              <input class="inp" id="f-date" type="date">
+              <div class="err-msg" id="e-date">Date requise.</div>
+            </div>
           </div>
-          <button class="form-btn" onclick="sendWhatsApp()">Envoyer la demande &rarr;</button>
+          <button class="form-btn" onclick="sendWhatsApp()">Envoyer sur WhatsApp &rarr;</button>
         </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Avis Google : copiés à la main depuis la fiche Google Business (aucun appel à Google, aucun coût).
+     Pour ajouter un avis, dupliquer un bloc <article class="rv"> dans rv-list.
+     Mettre à jour la note et le nombre d'avis dans rv-score. -->
+<section class="sec" id="avis">
+  <div class="wrap">
+    <div class="head rev">
+      <span class="eye">Avis vérifiés</span>
+      <h2 class="disp">Ce que disent <em>nos clients.</em></h2>
+      <div class="rv-score"><b>4,7</b><span class="rv-stars" aria-hidden="true">★★★★★</span><small>6 avis sur Google</small></div>
+    </div>
+  </div>
+  <div class="rv-list hide-scrollbar stag" id="rvList">
+   <div class="rv-track">
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#5C6BC0">C</span><div><span class="rv-n">Chayda K.</span><span class="rv-w"><span class="rv-stars" aria-label="4 étoiles sur 5">★★★★☆</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Le studio était parfait et surtout le service client est exceptionnel.</p>
+    </article>
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#1E9D8B">G</span><div><span class="rv-n">Ghis N.</span><span class="rv-w"><span class="rv-stars" aria-label="5 étoiles sur 5">★★★★★</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Grosso modo, c’est une plateforme qui nous aide aujourd’hui à ne pas être délocalisés et plutôt à nous sentir accompagnés durant notre séjour. Merci Move Agency pour cette expérience.</p>
+    </article>
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#0D1B2A">D</span><div><span class="rv-n">Dale M.</span><span class="rv-w"><span class="rv-stars" aria-label="5 étoiles sur 5">★★★★★</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Service très réactif et qualitatif. Je recommande vivement&nbsp;!</p>
+    </article>
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#3E7D32">M</span><div><span class="rv-n">Matsiona R.</span><span class="rv-w"><span class="rv-stars" aria-label="5 étoiles sur 5">★★★★★</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Très satisfait du service&nbsp;! Une agence sérieuse, professionnelle et à l’écoute. Félicitations à toute l’équipe pour le…</p>
+    </article>
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#1565C0">C</span><div><span class="rv-n">Céleste O.</span><span class="rv-w"><span class="rv-stars" aria-label="5 étoiles sur 5">★★★★★</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Exactement ce dont j’ai besoin, c’est excellent.</p>
+    </article>
+   </div>
+    <!-- Modèle :
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av">G</span><div><span class="rv-n">Prénom N.</span><span class="rv-w"><span class="rv-stars">★★★★★</span>  ·  mois année</span></div></div>
+      <p class="rv-t">Texte de l'avis.</p>
+    </article>
+    -->
+  </div>
+</section>
+
+<div class="end">
+  <div class="end-bg" data-bg="/img/apt4b.jpg" aria-hidden="true"></div>
 <section class="contact" id="contact">
-  <div class="wrap contact-grid">
-    <div class="rev">
-      <span class="eye">Nous contacter</span>
-      <h2>Planifions votre<br><em>séjour ensemble</em></h2>
-      <p>Devis gratuit en 24h, notre équipe répond 7j/7.</p>
-      <a class="btn-wa shine" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20voudrais%20un%20devis%20pour%20mon%20voyage%20au%20Maroc." target="_blank" rel="noopener" onclick="showBanner()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.040 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Démarrer sur WhatsApp
-      </a>
-    </div>
-    <div class="promise-grid stag">
-      <div class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Équipe sur place</h3><p>On connaît Casablanca et ses bons quartiers.</p></div>
-      <div class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4M12 3l8 4v5c0 4.5-3 7.5-8 9-5-1.5-8-4.5-8-9V7z"/></svg><h3>Zéro paperasse</h3><p>Votre AEVM validé avant le départ.</p></div>
-      <div class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><h3>Accueil humain</h3><p>Quelqu'un vous attend à l'aéroport.</p></div>
-      <div class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><h3>Prix clairs</h3><p>Tarifs affichés, sans surprise.</p></div>
-    </div>
+  <div class="wrap contact-in rev">
+    <span class="eye">Contact</span>
+    <h2>Un séjour en vue&nbsp;?<br><em>Parlons-en.</em></h2>
+    <p>Devis gratuit, réponse sous 24h, 7j/7.</p>
+    <a class="btn-wa shine" href="https://wa.me/212755861462?text=Bonjour%20Move%20Agency%2C%20je%20voudrais%20un%20devis%20pour%20mon%20voyage%20au%20Maroc." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/></svg>Écrire sur WhatsApp</a>
+    <div class="contact-alt"><a href="tel:+212755861462">+212 7 55 86 14 62</a><span>·</span><a href="mailto:contact@moveagency242.com">contact@moveagency242.com</a></div>
   </div>
 </section>
 
 <footer class="site-foot">
-  <div class="foot-dots" aria-hidden="true"></div>
-  <div class="foot-card">
-    <svg class="foot-notch" viewBox="0 0 600 52" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H600L530 52H70Z"/></svg>
-    <div class="foot-top">
-      <a class="foot-brand" href="#top" aria-label="Move Agency, retour en haut"><img src="/logo-nav.jpg" alt="" width="52" height="52" loading="lazy"><span>Move Agency</span></a>
-      <p>Votre voyage au Maroc et votre appartement à Casablanca, organisés de A à Z depuis Brazzaville.</p>
+    <div class="foot-glass">
+      <div class="foot-row">
+        <a class="foot-brand" href="#top" aria-label="Move Agency, retour en haut"><img src="/logo-nav.jpg" alt="" width="40" height="40" loading="lazy"><span>Move Agency</span></a>
+        <nav class="foot-links" aria-label="Plan du site"><a href="#location">Appartements</a><a href="#aevm">AEVM</a><a href="#packs">Tarifs</a><a href="#packs" onclick="showTab('pro')">Entreprises</a><a href="#videos">Vidéos</a><a href="#avis">Avis</a></nav>
+        <div class="foot-soc">
+          <a href="https://wa.me/212755861462" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="fi" viewBox="0 0 24 24"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.69 1.45c6.55 0 11.89-5.34 11.89-11.9C23.94 5.34 18.6 0 12.05 0zm5.42 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35z"/></svg></a>
+          <a href="tel:+212755861462" aria-label="Appeler le +212 7 55 86 14 62"><svg class="si" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></a>
+          <a href="mailto:contact@moveagency242.com" aria-label="E-mail contact@moveagency242.com"><svg class="si" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6l9 7 9-7"/></svg></a>
+          <a href="https://www.instagram.com/moveagency242/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="si" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+          <a href="https://www.tiktok.com/@moveagency242_" target="_blank" rel="noopener" aria-label="TikTok"><svg class="fi" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.77a4.84 4.84 0 01-1.01-.08z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>&copy; 2026 Move Agency</span>
+        <button class="foot-theme" data-theme-toggle type="button"><span class="tog" aria-hidden="true"></span>Mode sombre</button>
+        <span class="foot-live"><i aria-hidden="true"></i>Équipe sur place à Casablanca</span>
+      </div>
     </div>
-    <nav class="foot-cols" aria-label="Plan du site">
-      <div><b>Services</b><a href="#aevm">Dossier AEVM</a><a href="#location">Appartements</a><a href="#packs">Tarifs</a><a href="#packs" onclick="showTab('pro')">Entreprises</a></div>
-      <div><b>Découvrir</b><a href="#videos">Nos vidéos</a><a href="#contact">Pourquoi nous</a><a href="https://www.instagram.com/missgrandcongo/" target="_blank" rel="noopener">Miss Grand Congo</a></div>
-      <div><b>Contact</b><a href="https://wa.me/212755861462" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+212755861462" title="+212 7 55 86 14 62">Appeler</a><a href="mailto:contact@moveagency242.com" title="contact@moveagency242.com">E-mail</a></div>
-      <div><b>Réseaux</b><a href="https://www.instagram.com/moveagency242/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@moveagency242_" target="_blank" rel="noopener">TikTok</a><a href="https://www.tiktok.com/@move_212" target="_blank" rel="noopener">TikTok @move_212</a></div>
-    </nav>
-    <div class="foot-bar">
-      <span>Brazzaville · Casablanca</span>
-      <span>&copy; 2026 Move Agency · Tous droits réservés</span>
-      <span class="foot-live"><i aria-hidden="true"></i>Réponse sous 24h, 7j/7</span>
-    </div>
-  </div>
-</footer>
+  </footer>
+</div>
 
-<div class="wa-tip" id="waTip" aria-hidden="true">Une question ? <b>On répond en direct</b></div>
+
 
 <button id="to-top" aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
@@ -899,12 +993,12 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.050 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
-<div class="banner" id="toast" role="status"><div class="banner-check">&#10003;</div><span class="toast-msg">Votre message a été envoyé avec succès ! Nous vous répondons sous 24h.</span></div>
+<div class="banner" id="toast" role="status"><div class="banner-check">&#10003;</div><span class="toast-msg">WhatsApp s'ouvre : envoyez le message, on vous répond vite.</span></div>
 
 <script>
 // Photos de fond du hero : la 1re tout de suite, les 4 autres après le chargement
 window.addEventListener('load',function(){
-  document.querySelectorAll('.hero-slide[data-bg]').forEach(function(el){
+  document.querySelectorAll('[data-bg]').forEach(function(el){
     var url=el.getAttribute('data-bg');
     var img=new Image();
     img.onload=function(){ el.style.backgroundImage="url('"+url+"')"; };
@@ -944,10 +1038,13 @@ document.querySelectorAll('.rev,.stag').forEach(function(el){revObs.observe(el);
 var navEl=document.getElementById('nav');
 var topBtn=document.getElementById('to-top');
 var prog=document.getElementById('progress');
+var waF=document.getElementById('wa-float');
 function onScroll(){
   var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
   navEl.classList.toggle('compact',y>40);
+  document.documentElement.classList.toggle('scrolled',y>30);
   topBtn.classList.toggle('show',y>700);
+  waF.classList.toggle('show',y>window.innerHeight*0.75);
   prog.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
 }
 window.addEventListener('scroll',onScroll,{passive:true});
@@ -982,15 +1079,57 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});
 })();
 
-// Mot qui change dans le hero
+// Mot qui change dans le bandeau du haut
 (function(){
   var el=document.getElementById('heroWord');
   if(!el||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var words=['appartements','accueil aéroport','visas AEVM','séjours'],i=0;
+  var words=['accueil aéroport','appartements','AEVM','guide privé'],i=0;
   setInterval(function(){
     el.classList.add('out');
     setTimeout(function(){i=(i+1)%words.length;el.textContent=words[i];el.classList.remove('out');},350);
   },2600);
+})();
+
+// Carte d'embarquement : les étapes se valident une à une, en boucle
+(function(){
+  var items=document.querySelectorAll('#pass .pass-steps li');
+  if(!items.length)return;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(){
+    items.forEach(function(li){li.classList.remove('ok');});
+    items.forEach(function(li,i){setTimeout(function(){li.classList.add('ok');},still?0:1400+i*900);});
+  }
+  run();
+  if(!still)setInterval(run,9000);
+})();
+
+// Galerie : les photos défilent de gauche à droite, en boucle
+(function(){
+  var g=document.getElementById('apt-gallery');
+  if(!g||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var track=g.querySelector('.gal-track');
+  [].slice.call(track.children).forEach(function(card){
+    var c=card.cloneNode(true);
+    c.setAttribute('aria-hidden','true');
+    var img=c.querySelector('img');img.alt='';img.loading='lazy';
+    track.appendChild(c);
+  });
+  g.classList.add('gal-anim');
+  g.addEventListener('pointerdown',function(){g.classList.add('paused');});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(t){g.addEventListener(t,function(){g.classList.remove('paused');});});
+})();
+
+// Avis : défilent de droite à gauche, en boucle
+(function(){
+  var l=document.getElementById('rvList');
+  if(!l||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var track=l.querySelector('.rv-track');
+  [].slice.call(track.children).forEach(function(card){
+    var c=card.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c);
+  });
+  l.classList.add('rv-anim');
+  l.addEventListener('pointerdown',function(){l.classList.add('paused');});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(t){l.addEventListener(t,function(){l.classList.remove('paused');});});
 })();
 
 // Compteurs des chiffres clés
@@ -1012,14 +1151,6 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   },{threshold:0.6});
   els.forEach(function(el){el.textContent='0';cObs.observe(el);});
 })();
-
-// Bulle WhatsApp : apparaît une fois après quelques secondes
-setTimeout(function(){
-  var tip=document.getElementById('waTip');
-  if(!tip||document.documentElement.classList.contains('menu-open'))return;
-  tip.classList.add('show');
-  setTimeout(function(){tip.classList.remove('show');},6000);
-},9000);
 
 // Onglets Particuliers / Entreprises
 function showTab(t){
@@ -1114,40 +1245,24 @@ function showTab(t){
   df.min=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 })();
 
-function validPhone(n){
-  return /^[0-9]{6,14}$/.test(n.replace(/[\s\-\.\(\)]/g,''));
-}
-
 // Envoi du formulaire entreprise sur WhatsApp
 function sendWhatsApp(){
-  var v=function(id){return document.getElementById(id).value.trim();};
-  var nom=v('f-nom'),email=v('f-email'),nb=v('f-nb'),date=document.getElementById('f-date').value,duree=v('f-duree'),indicatif=document.getElementById('f-indicatif').value,tel=v('f-tel');
-  var checks={
-    nom:!!nom,
-    email:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
-    nb:!!nb&&!isNaN(nb)&&parseInt(nb,10)>=1,
-    date:!!date,
-    tel:!!tel&&validPhone(tel)
-  };
+  var nom=document.getElementById('f-nom').value.trim(),nb=document.getElementById('f-nb').value.trim(),date=document.getElementById('f-date').value;
+  var checks={nom:!!nom,nb:!!nb&&parseInt(nb,10)>=1,date:!!date};
   var ok=true;
   Object.keys(checks).forEach(function(k){
     document.getElementById('f-'+k).classList.toggle('err',!checks[k]);
     document.getElementById('e-'+k).classList.toggle('show',!checks[k]);
     if(!checks[k])ok=false;
   });
-  if(!ok){document.querySelector('.form-box').scrollIntoView({behavior:'smooth',block:'center'});return;}
-
+  if(!ok)return;
   var p=date.split('-');
   var mois=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
-  var msg='Bonjour Move Agency,\n\nJe souhaite un devis entreprise.\n\n'
-    +'Nom et entreprise : '+nom+'\n'
-    +'Email : '+email+'\n'
+  var msg='Bonjour Move Agency,\n\nDemande de devis groupe :\n'
+    +'Entreprise : '+nom+'\n'
     +'Nombre de personnes : '+nb+'\n'
-    +'Date arrivée : '+p[2]+' '+mois[parseInt(p[1],10)-1]+' '+p[0]+'\n'
-    +'Durée séjour : '+(duree||'Non précisée')+'\n'
-    +'Mon numéro : '+indicatif+' '+tel+'\n\n'
-    +'Merci de me recontacter.';
-  window.open('https://wa.me/+212755861462?text='+encodeURIComponent(msg),'_blank');
+    +'Arrivée : '+parseInt(p[2],10)+' '+mois[parseInt(p[1],10)-1]+' '+p[0]+'\n\nMerci.';
+  window.open('https://wa.me/212755861462?text='+encodeURIComponent(msg),'_blank');
   showBanner();
 }
 
