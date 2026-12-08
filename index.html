@@ -497,6 +497,7 @@ html.menu-open .nav{background:var(--bg);box-shadow:none}
 .rv-t{font-size:13.5px;font-weight:300;line-height:1.7;color:var(--ink-70);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .rv-g{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-45)}
 @media(max-width:880px){.rv-list{padding:6px 20px 20px;scroll-padding-left:20px}.rv{width:min(300px,82vw)}}
+@media(min-width:1280px){.rv{width:232px;padding:22px 20px 20px}}
 
 /* ============ Contact ============ */
 .contact{background:linear-gradient(180deg,var(--navy) 0%,var(--night) 100%);padding:96px 0 72px;text-align:center}
@@ -899,16 +900,41 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
 
 <!-- Avis Google : copiés à la main depuis la fiche Google Business (aucun appel à Google, aucun coût).
      Pour ajouter un avis, dupliquer un bloc <article class="rv"> dans rv-list.
-     Retirer l'attribut hidden de la section dès qu'il y a au moins un avis. -->
-<section class="sec" id="avis" hidden>
+     Mettre à jour la note et le nombre d'avis dans rv-score. -->
+<section class="sec" id="avis">
   <div class="wrap">
     <div class="head rev">
       <span class="eye">Avis Google</span>
       <h2 class="disp">Ce que disent <em>nos clients.</em></h2>
-      <a class="rv-score" href="#" target="_blank" rel="noopener"><b>5,0</b><span class="rv-stars" aria-hidden="true">★★★★★</span><small>0 avis Google</small></a>
+      <div class="rv-score"><b>4,7</b><span class="rv-stars" aria-hidden="true">★★★★★</span><small>6 avis Google</small></div>
     </div>
   </div>
-  <div class="rv-list hide-scrollbar">
+  <div class="rv-list hide-scrollbar stag">
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#5C6BC0">C</span><div><span class="rv-n">Chayda K.</span><span class="rv-w"><span class="rv-stars" aria-label="4 étoiles sur 5">★★★★☆</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Le studio était parfait et surtout le service client est exceptionnel.</p>
+      <span class="rv-g">Publié sur Google</span>
+    </article>
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#1E9D8B">G</span><div><span class="rv-n">Ghis N.</span><span class="rv-w"><span class="rv-stars" aria-label="5 étoiles sur 5">★★★★★</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Grosso modo, c’est une plateforme qui nous aide aujourd’hui à ne pas être délocalisés et plutôt à nous sentir accompagnés durant notre séjour. Merci Move Agency pour cette expérience.</p>
+      <span class="rv-g">Publié sur Google</span>
+    </article>
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#0D1B2A">D</span><div><span class="rv-n">Dale M.</span><span class="rv-w"><span class="rv-stars" aria-label="5 étoiles sur 5">★★★★★</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Service très réactif et qualitatif. Je recommande vivement&nbsp;!</p>
+      <span class="rv-g">Publié sur Google</span>
+    </article>
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#3E7D32">M</span><div><span class="rv-n">Matsiona R.</span><span class="rv-w"><span class="rv-stars" aria-label="5 étoiles sur 5">★★★★★</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Très satisfait du service&nbsp;! Une agence sérieuse, professionnelle et à l’écoute. Félicitations à toute l’équipe pour le…</p>
+      <span class="rv-g">Publié sur Google</span>
+    </article>
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av" style="background:#1565C0">C</span><div><span class="rv-n">Céleste O.</span><span class="rv-w"><span class="rv-stars" aria-label="5 étoiles sur 5">★★★★★</span>  ·  octobre 2026</span></div></div>
+      <p class="rv-t">Exactement ce dont j’ai besoin, c’est excellent.</p>
+      <span class="rv-g">Publié sur Google</span>
+    </article>
     <!-- Modèle :
     <article class="rv">
       <div class="rv-h"><span class="rv-av">G</span><div><span class="rv-n">Prénom N.</span><span class="rv-w"><span class="rv-stars">★★★★★</span>  ·  mois année</span></div></div>
@@ -916,10 +942,6 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
       <span class="rv-g">Publié sur Google</span>
     </article>
     -->
-  </div>
-  <div class="btn-row rev">
-    <a class="btn-s btn-dark" href="#" target="_blank" rel="noopener">Laisser un avis &rarr;</a>
-    <a class="btn-line" href="#" target="_blank" rel="noopener">Voir tous les avis sur Google &rarr;</a>
   </div>
 </section>
 
