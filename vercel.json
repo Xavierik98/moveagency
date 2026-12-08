@@ -1,6 +1,15 @@
 {
   "headers": [
     {
+      "source": "/(MoveAgency\\.htm|signature-email\\.html|signature-outlook\\.htm)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
