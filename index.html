@@ -897,18 +897,29 @@ h2.disp em{background:linear-gradient(var(--teal),var(--teal)) 0 96%/0 1.5px no-
   </div>
 </section>
 
+<!-- Avis Google : copiés à la main depuis la fiche Google Business (aucun appel à Google, aucun coût).
+     Pour ajouter un avis, dupliquer un bloc <article class="rv"> dans rv-list.
+     Retirer l'attribut hidden de la section dès qu'il y a au moins un avis. -->
 <section class="sec" id="avis" hidden>
   <div class="wrap">
     <div class="head rev">
       <span class="eye">Avis Google</span>
       <h2 class="disp">Ce que disent <em>nos clients.</em></h2>
-      <a class="rv-score" id="rvScore" target="_blank" rel="noopener"><b id="rvRating"></b><span class="rv-stars" id="rvStars" aria-hidden="true"></span><small id="rvCount"></small></a>
+      <a class="rv-score" href="#" target="_blank" rel="noopener"><b>5,0</b><span class="rv-stars" aria-hidden="true">★★★★★</span><small>0 avis Google</small></a>
     </div>
   </div>
-  <div class="rv-list hide-scrollbar" id="rvList"></div>
+  <div class="rv-list hide-scrollbar">
+    <!-- Modèle :
+    <article class="rv">
+      <div class="rv-h"><span class="rv-av">G</span><div><span class="rv-n">Prénom N.</span><span class="rv-w"><span class="rv-stars">★★★★★</span>  ·  mois année</span></div></div>
+      <p class="rv-t">Texte de l'avis.</p>
+      <span class="rv-g">Publié sur Google</span>
+    </article>
+    -->
+  </div>
   <div class="btn-row rev">
-    <a class="btn-s btn-dark" id="rvWrite" target="_blank" rel="noopener">Laisser un avis &rarr;</a>
-    <a class="btn-line" id="rvAll" target="_blank" rel="noopener">Voir tous les avis sur Google &rarr;</a>
+    <a class="btn-s btn-dark" href="#" target="_blank" rel="noopener">Laisser un avis &rarr;</a>
+    <a class="btn-line" href="#" target="_blank" rel="noopener">Voir tous les avis sur Google &rarr;</a>
   </div>
 </section>
 
@@ -1077,41 +1088,6 @@ document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
   g.classList.add('gal-anim');
   g.addEventListener('pointerdown',function(){g.classList.add('paused');});
   ['pointerup','pointercancel','pointerleave'].forEach(function(t){g.addEventListener(t,function(){g.classList.remove('paused');});});
-})();
-
-// Avis Google en direct (via /api/reviews) ; la section reste cachée si rien n'arrive
-(function(){
-  if(!window.fetch)return;
-  fetch('/api/reviews').then(function(r){return r.ok?r.json():null;}).then(function(d){
-    if(!d||!d.reviews||!d.reviews.length)return;
-    var sec=document.getElementById('avis');
-    function stars(n){var r=Math.round(n);return '\u2605\u2605\u2605\u2605\u2605'.slice(0,r)+'\u2606\u2606\u2606\u2606\u2606'.slice(0,5-r);}
-    if(d.rating){
-      document.getElementById('rvRating').textContent=String(d.rating.toFixed(1)).replace('.',',');
-      document.getElementById('rvStars').textContent=stars(d.rating);
-      document.getElementById('rvCount').textContent=d.count+' avis Google';
-      document.getElementById('rvScore').href=d.url;
-    }else{document.getElementById('rvScore').remove();}
-    document.getElementById('rvAll').href=d.url;
-    document.getElementById('rvWrite').href=d.writeUrl;
-    var list=document.getElementById('rvList');
-    d.reviews.forEach(function(v){
-      var card=document.createElement('article');card.className='rv';
-      var h=document.createElement('div');h.className='rv-h';
-      var av;
-      if(v.photo){av=document.createElement('img');av.src=v.photo;av.alt='';av.loading='lazy';av.referrerPolicy='no-referrer';av.width=40;av.height=40;}
-      else{av=document.createElement('span');av.className='rv-av';av.textContent=(v.author||'?').charAt(0).toUpperCase();}
-      var who=document.createElement('div');
-      var n=document.createElement(v.authorUrl?'a':'span');n.className='rv-n';n.textContent=v.author;
-      if(v.authorUrl){n.href=v.authorUrl;n.target='_blank';n.rel='noopener';}
-      var w=document.createElement('span');w.className='rv-w';var st=document.createElement('span');st.className='rv-stars';st.textContent=stars(v.rating);w.appendChild(st);if(v.when)w.appendChild(document.createTextNode('  ·  '+v.when));
-      who.appendChild(n);who.appendChild(w);h.appendChild(av);h.appendChild(who);
-      var t=document.createElement('p');t.className='rv-t';t.textContent=v.text;
-      var g=document.createElement('span');g.className='rv-g';g.textContent='Publié sur Google';
-      card.appendChild(h);card.appendChild(t);card.appendChild(g);list.appendChild(card);
-    });
-    sec.hidden=false;
-  }).catch(function(){});
 })();
 
 // Compteurs des chiffres clés
